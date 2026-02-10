@@ -1,0 +1,82 @@
+{
+    "epic_id": "E006",
+    "epic_title": "Compliance & Modular Architecture",
+    "epic_description": "EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US018 - Specified validation rules for instrument eligibility (must match regex '^[A-Z]{1,5}$') and size limits (quantity must be positive integer, max 10000); compliance message format: 'Compliance blocked: {reason}'. EPIC UPDATE: 2026-02-06 - Implementation Clarity - US019 - Documented module boundaries: data_ingestion, strategy_engine, order_manager, ui; defined interface contracts with versioning approach; each module isolated. EPIC UPDATE: 2026-02-06 - Story Size Optimization - US030 - Defined error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR; sample JSON error format: { error: '<code>', message: '<description>' } with no additional fields; documentation consolidated in US035. EPIC UPDATE: 2026-02-06 - Implementation Clarity - US036 - Added interface contracts for data ingestion, strategy engine, order manager, and UI with method signatures and versioning plan; merged US040 into US036. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.",
+    "user_stories": [
+        {
+            "story_id": "US018",
+            "title": "Implement Basic Compliance Checks for Order Entry",
+            "story_description": "As admin, I want the system to perform simple compliance validation before order submission. UPDATED: 2026-02-06 - Added compliance details.",
+            "acceptance_criteria": [
+                "Checks instrument eligibility (must match regex '^[A-Z]{1,5}$') and order size limits (quantity must be positive integer, max 10000)",
+                "Blocks non-compliant orders",
+                "Displays compliance message in format 'Compliance blocked: {reason}'",
+                "Compliance failures return error JSON { error: 'COMPLIANCE_BLOCKED', message: '<description>' } with no additional fields",
+                "Exact regex pattern: '^[A-Z]{1,5}$'",
+                "Maximum quantity limit: 10000",
+                "Error response format must contain only 'error' and 'message' fields"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US019",
+            "title": "Design Modular Architecture for Future Extensions",
+            "story_description": "As admin, I want components to be separable for future enhancements. UPDATED: 2026-02-06 - Added architecture details.",
+            "acceptance_criteria": [
+                "Code organized into distinct modules: data_ingestion, strategy_engine, order_manager, ui",
+                "Each module has a clear interface contract",
+                "Interfaces are versioned and documented",
+                "Adding a new module does not break existing functionality",
+                "Module boundaries and interface contracts are explicitly documented",
+                "Module boundaries and interface contracts are documented with versioning strategy",
+                "Specific interface methods and signatures are listed"
+            ],
+            "story_points": 5,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US030",
+            "title": "Document Standardized Error Codes and Sample JSON",
+            "story_description": "As admin, I want a documented set of error codes and sample JSON format for consistent error handling across order\u2011related stories. UPDATED: 2026-02-06 - Updated to reference US035 and removed reference to US033 per review.",
+            "acceptance_criteria": [
+                "Define error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR",
+                "Provide sample JSON structure: { error: '<code>', message: '<description>' } with no additional fields",
+                "List each allowed error code with a brief description",
+                "Specify validation error messages for instrument regex and quantity range",
+                "All error responses must follow exact format with only 'error' and 'message' fields",
+                "Validation error for instrument must be: 'Instrument must match pattern ^[A-Z]{1,5}$'",
+                "Validation error for quantity must be: 'Quantity must be a positive integer and <= 10000'"
+            ],
+            "story_points": 2,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US036",
+            "title": "Define Module Interfaces for Data Ingestion, Strategy Engine, Order Manager, and UI",
+            "story_description": "ADDED: 2026-02-06 - Added per review requirement for module interface definitions. ADDED: 2026-02-06 - Merged US040 into US036 to eliminate redundancy per review. ADDED: 2026-02-06 - Added versioning strategy for each interface contract per review.",
+            "acceptance_criteria": [
+                "Define clear interfaces for data ingestion, strategy engine, order manager, and UI with method signatures",
+                "Each interface is documented and versioned",
+                "Versioning strategy ensures backward compatibility",
+                "Implementation follows defined contracts",
+                "Interface contracts include method names, parameter lists, return types, and version numbers",
+                "Versioning plan specifies semantic versioning and backward compatibility policy"
+            ],
+            "story_points": 3,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US040",
+            "title": "Define Interface Contracts and Versioning Plan",
+            "story_description": "ADDED: 2026-02-06 - Added per review requirement for detailed interface contracts and versioning plan.",
+            "acceptance_criteria": [
+                "Write interface contracts for each module, including method names, parameters, return types, and versioning plan",
+                "Document versioning approach and backward compatibility policy",
+                "Ensure contracts are clear and testable"
+            ],
+            "story_points": 2,
+            "priority": "Low"
+        }
+    ]
+}

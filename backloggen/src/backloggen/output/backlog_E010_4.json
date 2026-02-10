@@ -1,0 +1,23 @@
+{
+    "epic_id": "E010",
+    "epic_title": "Standardized Error Documentation",
+    "epic_description": "Provide a single source of truth for error codes and JSON error format used across order-related stories. EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US035 - Specified exact JSON structure: { error: '<code>', message: '<description>' } with no additional fields. EPIC UPDATE: 2026-02-06 - Missing Requirements - US035 - Listed allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR. EPIC UPDATE: 2026-02-06 - Implementation Clarity - US035 - Referenced documentation in all order-related stories. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements. EPIC UPDATE: 2026-02-06 - Implementation Clarity - US035 - Added explicit example of valid error JSON: { error: 'VALIDATION_ERROR', message: 'Invalid instrument symbol' } with only 'error' and 'message' fields. EPIC UPDATE: 2026-02-06 - Validation Rules - US035 - Specified that only 'error' and 'message' keys are allowed and both must be strings. EPIC UPDATE: 2026-02-06 - Documentation Storage - US035 - Documented storage location for error documentation and versioning approach. EPIC UPDATE: 2026-02-06 - Enforcement Mechanism - US035 - Defined checklist/CI linting rule to ensure all order-related stories reference this documentation. EPIC UPDATE: 2026-02-06 - Malformed Payload Handling - US035 - Added acceptance criteria for handling malformed error payloads and specifying fallback behavior for unknown error codes.",
+    "user_stories": [
+        {
+            "story_id": "US035",
+            "title": "Document Standardized Error JSON Format and Complete Error Code List",
+            "story_description": "As admin, I want a formal definition of the standardized error JSON format and a complete list of allowed error codes. UPDATED: 2026-02-06 - Removed references to US033 and US034 per review.",
+            "acceptance_criteria": [
+                "Specify exact JSON structure: { error: '<code>', message: '<description>' } with no additional fields",
+                "List the complete set of allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR",
+                "Provide explicit example of a valid error JSON response: { error: 'VALIDATION_ERROR', message: 'Invalid instrument symbol' } with only 'error' and 'message' fields",
+                "Specify validation rules: only 'error' and 'message' keys are allowed, both must be strings",
+                "Document storage location for error documentation and versioning approach",
+                "Define enforcement mechanism: all order-related stories' acceptance criteria must reference this documentation (e.g., checklist or CI linting)",
+                "Add acceptance criteria for handling malformed error payloads and specifying fallback behavior for unknown error codes"
+            ],
+            "story_points": 1,
+            "priority": "Low"
+        }
+    ]
+}

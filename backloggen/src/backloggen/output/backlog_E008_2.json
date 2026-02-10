@@ -1,0 +1,56 @@
+{
+    "epic_id": "E008",
+    "epic_title": "Deployment & Monitoring",
+    "epic_description": "Set up simple deployment scripts and basic health monitoring for the application. EPIC UPDATE: 2026-02-06 - Implementation Clarity - US022 - Specified exact script invocation method (e.g., python deploy.py) and clarified rollback procedure for failed deployments. EPIC UPDATE: 2026-02-06 - Implementation Clarity - US023 - Defined health indicator field 'status': 'OK' and specified complete JSON response format for success and error cases, ensuring only 'error' and 'message' fields in error responses. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US023 - Listed allowed error codes (VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR) as defined in US035 and clarified conditions for each code. EPIC UPDATE: 2026-02-06 - Story Size Optimization - US023 - No action required; story size within acceptable limits. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.",
+    "user_stories": [
+        {
+            "story_id": "US022",
+            "title": "Create Deployment Scripts",
+            "story_description": "As admin, I want simple scripts to deploy the application. UPDATED: 2026-02-06 - Added deployment details.",
+            "acceptance_criteria": [
+                "Scripts automate build, test, and run steps",
+                "Scripts are idempotent and documented",
+                "Deployment can be triggered with a single command",
+                "Specifies exact script invocation method (e.g., python deploy.py)",
+                "Describes rollback procedure for failed deployments"
+            ],
+            "story_points": 3,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US023",
+            "title": "Add Health Check Endpoint",
+            "story_description": "As admin, I want a basic health check endpoint. UPDATED: 2026-02-06 - Added health check details.",
+            "acceptance_criteria": [
+                "Endpoint returns status 200 when application is running",
+                "Endpoint is accessible at /health",
+                "Response includes simple health indicator",
+                "Request to /health returns 200 when application is healthy",
+                "If application is not running, returns error JSON with allowed codes",
+                "Error JSON format: { error: '<code>', message: '<description>' } with no additional fields",
+                "Defines health indicator field as 'status': 'OK' in successful response",
+                "Specifies complete JSON response format for success: { status: 'OK', health: 'OK' }",
+                "Specifies error response format: { error: '<code>', message: '<description>' } with no additional fields",
+                "Lists allowed error codes (VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR) as defined in US035",
+                "Clarifies conditions for each error code"
+            ],
+            "story_points": 2,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US029",
+            "title": "Validate Health Check Endpoint",
+            "story_description": "ADDED: 2026-02-06 - Added per review requirement for health check validation. UPDATED: 2026-02-06 - Added health check validation story per review.",
+            "acceptance_criteria": [
+                "Request to /health returns 200 when application is healthy",
+                "If application is not running, returns error JSON with allowed codes",
+                "Error JSON format: { error: '<code>', message: '<description>' } with no additional fields",
+                "Specifies health indicator field 'status': 'OK' in successful response",
+                "Lists allowed error codes (VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR) as defined in US035",
+                "Describes conditions for each error code"
+            ],
+            "story_points": 2,
+            "priority": "Low"
+        }
+    ]
+}

@@ -1,0 +1,139 @@
+{
+    "epic_id": "E005",
+    "epic_title": "Portfolio Dashboard & Trade Journal",
+    "epic_description": "EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US017 - Specified exact notification channel behavior (browser toast vs email) and defined default message template format. EPIC UPDATE: 2026-02-06 - Implementation Clarity - US038 - Documented specific version numbers (v1.0 release 2026-03-01, deprecation after v2.0 on 2027-01-01) and concrete deprecation timeline. EPIC UPDATE: 2026-02-06 - Implementation Clarity - US039 - Provided full JSON schema definitions for request and response structures. EPIC UPDATE: 2026-02-06 - Story Size Optimization - US025 - Broke into US025-01, US025-02, US025-03 to keep each under 5 points and ensure traceability. EPIC UPDATE: 2026-02-06 - Missing Requirements - US016 - Defined filter criteria (date range, instrument, trade type) and detailed view layout (fields: timestamp, instrument, quantity, price, pnl). SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.",
+    "user_stories": [
+        {
+            "story_id": "US014",
+            "title": "Display Portfolio Overview",
+            "story_description": "As admin, I want a dashboard showing current positions, P&L, and performance metrics. UPDATED: 2026-02-06 - Added dashboard details.",
+            "acceptance_criteria": [
+                "Dashboard loads with live data",
+                "Metrics accurately reflect holdings",
+                "Visual layout is clear"
+            ],
+            "story_points": 5,
+            "priority": "High"
+        },
+        {
+            "story_id": "US015",
+            "title": "Log Executed Trades to Trade Journal",
+            "story_description": "As admin, I want every executed trade to be automatically logged. UPDATED: 2026-02-06 - Added logging details.",
+            "acceptance_criteria": [
+                "Trade details (timestamp, instrument, quantity, price, pnl) stored",
+                "Entries visible in journal list"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US016",
+            "title": "Show Trade Journal Entries",
+            "story_description": "As admin, I want to review past trade journal entries. UPDATED: 2026-02-06 - Added entry viewing details.",
+            "acceptance_criteria": [
+                "List displays entries with filters",
+                "Clicking an entry shows detailed view",
+                "Filter criteria include date range, instrument, and trade type",
+                "Detailed view displays fields: timestamp, instrument, quantity, price, pnl",
+                "Define default behavior for empty filter results and specify UI message when no entries match the applied filters.",
+                "Specify exact filter criteria (date range format, instrument validation) and specify detailed view layout fields and ordering."
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US017",
+            "title": "Send Real-Time Alerts and Notifications",
+            "story_description": "As admin, I want browser or email notifications when strategy conditions trigger or errors occur. UPDATED: 2026-02-06 - Updated per review feedback to reference only US035 and remove US033.",
+            "acceptance_criteria": [
+                "Notification appears for triggers or errors",
+                "Configurable email option",
+                "Message includes relevant information",
+                "Browser toast notification for triggers; email for errors when enabled",
+                "Default message template: 'Trigger: {condition} at {timestamp}' for toast; 'Error {code}: {message}' for email",
+                "Define exact toast and email message templates and specify a maximum notification frequency to prevent spam."
+            ],
+            "story_points": 5,
+            "priority": "High"
+        },
+        {
+            "story_id": "US025",
+            "title": "Integrate Backtest Summary into Portfolio Dashboard",
+            "story_description": "As admin, I want backtest summary metrics to be displayed on the portfolio dashboard for integrated reporting. This story depends on completion of US024, US008, and US009. UPDATED: 2026-02-06 - Trimmed acceptance criteria to essential functional statements per review.",
+            "acceptance_criteria": [
+                "Backtest summary data retrieved from storage and presented within portfolio overview",
+                "Metrics such as total return and win rate are shown",
+                "Dashboard updates automatically when a new backtest completes",
+                "Dependency from US024, US008, US009 is documented in tracking tool"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US025-01",
+            "title": "Retrieve Backtest Summary Data",
+            "story_description": "As admin, I want to retrieve backtest summary data from storage.",
+            "acceptance_criteria": [
+                "Backtest summary data retrieved from storage and presented within portfolio overview"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US025-02",
+            "title": "Calculate Backtest Metrics",
+            "story_description": "As admin, I want to compute metrics such as total return and win rate.",
+            "acceptance_criteria": [
+                "Metrics such as total return and win rate are shown"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US025-03",
+            "title": "Update Dashboard with Backtest Summary",
+            "story_description": "As admin, I want to display backtest summary metrics on the portfolio dashboard.",
+            "acceptance_criteria": [
+                "Dashboard updates automatically when a new backtest completes"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US038",
+            "title": "Define API Versioning Strategy",
+            "story_description": "ADDED: 2026-02-06 - Added per review requirement for API versioning. UPDATED: 2026-02-06 - Enhanced acceptance criteria to include explicit versioning scheme (e.g., /v1/, /v2/) and a deprecation schedule per review.",
+            "acceptance_criteria": [
+                "Define API versioning strategy using /v1/ endpoints",
+                "Ensure backward compatibility for existing endpoints",
+                "Document versioning approach and deprecation plan",
+                "Use semantic versioning for API endpoints (e.g., /v1/, /v2/)",
+                "Plan deprecation of /v1/ after two major releases",
+                "Version 1.0 released on 2026-03-01; /v1/ will be deprecated after version 2.0 release scheduled for 2027-01-01",
+                "Deprecation schedule: /v1/ will be retired after two major releases",
+                "Specify exact deprecation date for /v1/ (e.g., 2027-01-01) and clarify that /v1/ will be removed after two major releases; add note on version bump policy"
+            ],
+            "story_points": 2,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US039",
+            "title": "Define API Request/Response Schemas",
+            "story_description": "ADDED: 2026-02-06 - Added per review requirement for API request/response schemas. ADDED: 2026-02-06 - Added per review requirement for API request/response schemas. ADDED: 2026-02-06 - Added JSON schema examples per review.",
+            "acceptance_criteria": [
+                "Define JSON schema for each API endpoint",
+                "Specify request and response structures",
+                "Document versioning strategy aligned with /v1/, /v2/",
+                "Ensure backward compatibility for existing endpoints",
+                "Example request: { \"symbol\": \"INFY\", \"quantity\": 10 }",
+                "Example response: { \"order_id\": \"12345\", \"status\": \"ACK\" }",
+                "Full request schema for /orders: { \"type\": \"object\", \"properties\": { \"symbol\": { \"type\": \"string\", \"pattern\": \"^[A-Z]{1,5}$\" }, \"quantity\": { \"type\": \"integer\", \"minimum\": 1 }, \"price\": { \"type\": \"number\", \"minimum\": 0.01 } }, \"required\": [\"symbol\",\"quantity\",\"price\"] }",
+                "Full response schema for /orders: { \"type\": \"object\", \"properties\": { \"order_id\": { \"type\": \"string\", \"enum\": [\"ACK\",\"REJECT\",\"FILL\"] }, \"status\": { \"type\": \"string\" } }, \"required\": [\"order_id\",\"status\"] }",
+                "Provide full JSON schema for response field types (e.g., enum values) and include example of error response format per US035.",
+                "Provide validation error messages for schema violations and specify how they will be returned in the exact JSON error format { error: '<code>', message: '<description>' } with no additional fields."
+            ],
+            "story_points": 3,
+            "priority": "Low"
+        }
+    ]
+}

@@ -1,0 +1,81 @@
+{
+    "epic_id": "E004",
+    "epic_title": "Order Execution & Risk Management",
+    "epic_description": "EPIC UPDATE: 2026-02-06 - Consolidated error documentation to US035 and removed references to US033.",
+    "user_stories": [
+        {
+            "story_id": "US010",
+            "title": "Validate Order Parameters Before Submission",
+            "story_description": "As admin, I want to validate order fields before sending. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review and enforced exact error JSON format",
+            "acceptance_criteria": [
+                "Submission blocked if required fields missing or invalid",
+                "Errors returned in exact JSON format { error: '<code>', message: '<description>' } with no additional fields",
+                "Allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR as per US035",
+                "Valid orders proceed to submission"
+            ],
+            "story_points": 3,
+            "priority": "High"
+        },
+        {
+            "story_id": "US011a",
+            "title": "Construct Order Request",
+            "story_description": "ADDED: 2026-02-06 - Broke US011 into smaller stories per review. UPDATED: 2026-02-06 - Split per review to address story_split feedback.",
+            "acceptance_criteria": [
+                "Build order payload with required fields",
+                "Validate payload structure against schema",
+                "If validation fails, errors are returned in exact JSON format { error: '<code>', message: '<description>' } with no additional fields",
+                "Allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR as per US035"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US011b",
+            "title": "Send Order to Kite API and Handle Response",
+            "story_description": "ADDED: 2026-02-06 - Broke US011 into smaller stories per review. UPDATED: 2026-02-06 - Split per review to address story_split feedback.",
+            "acceptance_criteria": [
+                "Send request to Kite API",
+                "If error, return error JSON with allowed codes",
+                "No automatic retries"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US011c",
+            "title": "Update UI with Order Status",
+            "story_description": "ADDED: 2026-02-06 - Broke US011 into smaller stories per review. UPDATED: 2026-02-06 - Split per review to address story_split feedback.",
+            "acceptance_criteria": [
+                "Display order status in UI",
+                "Show success or error message"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US012",
+            "title": "Configure Position Sizing and Stop-Loss Limits",
+            "story_description": "As admin, I want to set position size, stop-loss, and exposure limits per strategy. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review",
+            "acceptance_criteria": [
+                "User can input numeric limits",
+                "System enforces limits on order generation",
+                "Orders exceeding limits are rejected with message"
+            ],
+            "story_points": 5,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US013",
+            "title": "Monitor Order Execution and Errors",
+            "story_description": "As admin, I want real-time feedback on order submission results. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review. UPDATED: 2026-02-06 - Enforced exact error JSON format and restricted error codes per review.",
+            "acceptance_criteria": [
+                "Order status displayed in UI",
+                "Errors returned in exact JSON format { error: '<code>', message: '<description>' } with no additional fields",
+                "Allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR as per US035",
+                "No automatic retries"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        }
+    ]
+}

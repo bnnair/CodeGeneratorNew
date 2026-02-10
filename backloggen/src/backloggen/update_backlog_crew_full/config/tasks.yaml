@@ -1,0 +1,129 @@
+backlog_review_task:
+  description: >
+    **BACKLOG REVIEW TASK**
+    **INSTRUCTIONS:**
+    - Conduct a thorough requirement as well as technical review of the product backlog for single user application.
+    - Anything missing related to any of the below focus areas please add as stories in the appropriate epic.
+    - Any epics or stories that are not detailed based on the below focus areas should be explored.
+    - Any stories that are beyond 10 story points should be analyzed and broken down to multiple stories which are 
+      implementable and properly scoped. 
+    - if providing story number, make sure there is no duplicate story number.
+    - Provide actionable specific feedback that can be easily implemented.
+    
+    **PROJECT CONSTRAINTS (CRITICAL CONTEXT):**
+         1. Single-user application where the user is also the admin
+         2. No scaling requirements - built for exactly one user, no scalability required
+         3. Authentication required but only for single user (basic auth, no distributed auth, token scaling, or recovery management)
+         4. Web-based application only (no mobile app required)
+         5. No audit logging requirements,accessibility requirements,security requirements, no concurrent logins
+         6. No lifecycle management or rate limiting required
+         7. No large infrastructure requirements (simple deployment)
+         8. No geographic distribution or scaling requirements
+         9. No data partitioning, exporting, or importing required
+         10. Non Functional performance criteria is out of scope
+         11. Tech stack: Python and related technologies only 
+            (Flask/Django, SQLite/PostgreSQL, etc.)
+
+    **BACKLOG TO REVIEW:**
+    backlog from the context {current_backlog}
+    
+    **FRONTEND-SPECIFIC AND BACKEND-SPECIFIC FOCUS AREAS:**
+    1. **UI/UX Design:**
+        - Are user flows logical and intuitive?
+        - Is the UI consistent across features?
+        - Are accessibility requirements considered?
+    
+    2. **Component Architecture:**
+        - Are components reusable and properly scoped?
+        - Is state management clearly defined?
+        - Are performance considerations addressed (lazy loading, code splitting)?
+    
+    3. **Technical Implementation:**
+        - Are frontend technologies clearly specified?
+        - Are browser compatibility requirements defined?
+        - Is responsive design properly scoped?
+    
+    4. **User Experience:**
+        - Are loading states and error handling defined?
+        - Are animations/transitions specified where needed?
+        - Is the information architecture logical?
+
+    5. **API Design:**
+        - Are API endpoints clearly defined?
+        - Are request/response schemas specified?
+        - Are error handling strategies documented?
+    
+    6. **Database Architecture:**
+        - Are database schemas and relationships clear?
+        - Are query performance considerations addressed?
+        - Is data migration strategy considered?
+    
+    7. **System Architecture:**
+        - Are service boundaries well-defined?
+        - Are microservices/APIs properly scoped?
+        - Are scalability requirements specified?
+    
+    8. **Security & Operations:**
+        - Are authentication/authorization flows defined?
+        - Are data privacy requirements addressed?
+        - Are monitoring/logging requirements specified?
+    
+    **YOUR OUTPUT MUST:**
+    - Be a structured backlog_review JSON object
+    
+    **** STRICTLY AVOID **** thought process or any other text in the output.
+  expected_output: >
+    A valid backlog_review JSON object with backend-specific feedback.
+    No text like "```json" or any other kind of text is expected in the output. 
+    **** STRICTLY AVOID **** thought process or any other text in the output.
+  agent: backlog_review_agent
+
+backlog_update_task:
+  description: >
+    **BACKLOG UPDATE TASK**
+    
+    **CRITICAL INSTRUCTIONS:**
+    1. This is a single user application so based on the constraints given below, you can remove or 
+       delete the epics or stories from the current backlog which are not relevant to a single user application. Rest of the 
+       stories and epics should be preserved as it is.
+    2. ONLY ADD AND MODIFY - Your task is to enhance the backlog by adding new items and updating existing ones based on review feedback.
+    3. PROCESS THE REVIEW COMMENT SYSTEMATICALLY - For each review item in the REVIEW LIST:
+       a. Identify which existing epic/story it relates to
+       b. If no existing item covers it, create new stories/epics as needed
+       c. Update descriptions and acceptance criteria if needed by the review comment
+    4. TRACK ALL CHANGES - Document modifications in description fields with: "UPDATED: [Date] - [Reason based on review]"
+       For new items: "ADDED: [Date] - [Reason based on review]"
+    5. MAINTAIN COMPLETENESS of the backlog
+    
+    **PROJECT CONSTRAINTS (CRITICAL CONTEXT):**
+         1. Single-user application where the user is also the admin
+         2. No scaling requirements - built for exactly one user, no scalability required
+         3. Authentication required but only for single user (basic auth, no distributed auth, token scaling, or recovery management)
+         4. Web-based application only (no mobile app required)
+         5. No audit logging requirements,accessibility requirements,security requirements, no concurrent logins
+         6. No lifecycle management or rate limiting required
+         7. No large infrastructure requirements (simple deployment)
+         8. No geographic distribution or scaling requirements
+         9. No data partitioning, exporting, or importing required
+         10. Non Functional performance criteria is out of scope
+         11. Tech stack: Python and related technologies only 
+            (Flask/Django, SQLite/PostgreSQL, etc.)
+
+  
+    **CURRENT BACKLOG (to update):**
+    current backlog {current_backlog} from the context
+    
+    **BACKLOG REVIEW (instructions):**
+    review list {backlog_review} from the context
+    
+    *****IMPORTANT******. 
+      If you do not get the current backlog or the backlog review from the context, output an error message
+
+    **** STRICTLY AVOID **** thought process or any other text in the output.
+  expected_output: >
+    A complete JSON object of the updated product backlog that includes:
+    1. Preserve all the relevant epics and stories from the current backlog
+    2. New epics/stories added to address review feedback
+    3. Updated descriptions and acceptance criteria showing enhancements
+    4. **** STRICTLY AVOID **** thought process or any other text in the output.
+  agent: backlog_update_agent

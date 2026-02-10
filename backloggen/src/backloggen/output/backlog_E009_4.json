@@ -1,0 +1,51 @@
+{
+    "epic_id": "E009",
+    "epic_title": "Data Persistence",
+    "epic_description": "Manage storage of backtest results and trade journal entries.\n\nEPIC UPDATE: 2026-02-06 - Missing Requirements - Added new story US024-01 to test migration scripts.\nEPIC UPDATE: 2026-02-06 - Implementation Clarity - Updated US024 acceptance criteria to define versioning scheme and script naming conventions.\nEPIC UPDATE: 2026-02-06 - Technical Implementation Gap - Specified use of Alembic for migrations.\nEPIC UPDATE: 2026-02-06 - User Experience Flow Issue - Added UI integration story.\nSCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.",
+    "user_stories": [
+        {
+            "story_id": "US024",
+            "title": "Define Persistence Schema for Backtest Results and Trade Journal",
+            "story_description": "UPDATED: 2026-02-06 - Enhanced acceptance criteria to include rollback scripts and version increment strategy per review.",
+            "acceptance_criteria": [
+                "Specify SQLite tables for backtest results and trade journal entries",
+                "Implement migration scripts with versioned schema (e.g., V1_0_0) and upgrade scripts",
+                "Add foreign key constraints for referential integrity",
+                "Create indexes on strategy_id and timestamp",
+                "Document dependency from US025 to US024, US008, US009 in tracking tool",
+                "Include rollback scripts and version increment strategy",
+                "Define versioning scheme using semantic versioning VMAJOR.MINOR.PATCH and script naming pattern migrate_{version}.sql"
+            ],
+            "story_points": 3,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US024-01",
+            "title": "Test Migration Scripts and Validate Rollback",
+            "story_description": "ADDED: 2026-02-06 - Added per review requirement for testing migration scripts and validating rollback functionality.",
+            "acceptance_criteria": [
+                "Execute migration scripts against a test database",
+                "Verify schema version increments correctly",
+                "Execute rollback scripts and confirm data integrity",
+                "Document test results and any issues encountered"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US024-02",
+            "title": "Integrate Persistence Layer with UI Components",
+            "story_description": "ADDED: 2026-02-06 - Added UI integration story to describe data flow and loading states when retrieving persisted data.",
+            "acceptance_criteria": [
+                "Define UI components that display backtest results and trade journal entries",
+                "Specify loading state behavior when fetching persisted data",
+                "Ensure seamless data flow from persistence layer to UI",
+                "Include error handling for failed data retrieval",
+                "Specify loading spinner component (e.g., .loading-spinner) and ARIA live region role (e.g., aria-live='polite')",
+                "Define error toast component with ARIA role='alert' and auto-dismiss timeout of 5 seconds"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        }
+    ]
+}

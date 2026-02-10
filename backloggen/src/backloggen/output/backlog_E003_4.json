@@ -1,0 +1,111 @@
+{
+    "epic_id": "E003",
+    "epic_title": "Strategy Management & Backtesting",
+    "epic_description": "EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US006 - Specified UI components (form fields for strategy name, instrument selection, and rule definition), defined local storage mechanism (browser localStorage), and clarified list rendering behavior. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US008a - Defined behavior when query returns no data, validated instrument names and date range format, described usable format as JSON array of objects. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US008b - Listed edge cases (missing fields, malformed data) and defined max execution time of 30 seconds with timeout handling. EPIC UPDATE: 2026-02-06 - Story Breakdown Opportunity - US008 - Added explicit sequence numbers (US008a-01, US008a-02) to ensure independent implementation and testing. EPIC UPDATE: 2026-02-06 - Missing Requirements - US009 - Specified key metrics (total return, win rate, Sharpe ratio), UI location (dashboard tab), and navigation link. EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US006 - Specified exact form field names: 'strategy_name', 'instrument_selector', 'rule_definition'; validation rules: strategy_name required, non-empty; instrument_selector must select from predefined list; rule_definition must be a non-empty string. Clarified localStorage key: 'saved_strategies' used to store array of strategy objects. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US008a - Exact error message when no data returned: 'No data available for the selected instrument and date range.' Validation pattern for instrument names: matches regex '^[A-Z]{1,5}$'; date range format: ISO 8601 date string 'YYYY-MM-DD' to 'YYYY-MM-DD'. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US008b - Documented exception on timeout: raises TimeoutError with message 'Backtest execution exceeded 30 seconds'; logged via application logger with level WARNING and includes timestamp and strategy identifier. EPIC UPDATE: 2026-02-06 - Story Breakdown Opportunity - US008 - Added sequence numbers to sub\u2011stories: US008a-01, US008b-01, US008c-01, US008d-01 to ensure independent implementation and testing. EPIC UPDATE: 2026-02-06 - Missing Requirements - US009 - Additional key metrics required: Sharpe ratio; UI location is a dashboard tab; navigation link placed in results page header linking to '/dashboard'. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.",
+    "user_stories": [
+        {
+            "story_id": "US006",
+            "title": "Create and Edit Strategy Definitions",
+            "story_description": "As admin, I want to create and edit strategy configurations. UPDATED: 2026-02-06 - Added UI configuration details.",
+            "acceptance_criteria": [
+                "Can add strategy name, selected instruments, entry/exit rules via UI",
+                "Changes are saved to local storage",
+                "Edited strategy appears in list",
+                "UI components include form fields for strategy name, instrument selection, and rule definition",
+                "Local storage uses browser localStorage to persist strategy configurations",
+                "Edited strategies are rendered in the strategy list with updated details",
+                "Exact form field names: 'strategy_name', 'instrument_selector', 'rule_definition'; validation rules: strategy_name required, non-empty; instrument_selector must select from predefined list; rule_definition must be a non-empty string. Clarified localStorage key: 'saved_strategies' used to store array of strategy objects.",
+                "Validation error message for empty strategy_name: 'Strategy name cannot be empty.'",
+                "Validation error message for invalid instrument format: 'Instrument must be an uppercase string of 1 to 5 characters.'",
+                "Stored strategy objects format: JSON array of objects with keys 'id', 'name', 'instruments', 'rules'"
+            ],
+            "story_points": 5,
+            "priority": "High"
+        },
+        {
+            "story_id": "US007",
+            "title": "Save Strategy Locally",
+            "story_description": "As admin, I want to persist strategy definitions locally. UPDATED: 2026-02-06 - Added persistence details.",
+            "acceptance_criteria": [
+                "Saved strategy appears in list after application restart",
+                "Retrieved strategy matches saved definition"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US008a-01",
+            "title": "Retrieve Historical Data for Backtest",
+            "story_description": "As admin, I want to retrieve stored historical market data for backtesting. ADDED: 2026-02-06 - Split from US008 per review.",
+            "acceptance_criteria": [
+                "Query TimescaleDB for historical price data",
+                "Support selection of instrument(s) and date range",
+                "Return data in usable format",
+                "When query returns no data, display appropriate message and handle gracefully",
+                "Instrument names are validated against known symbols",
+                "Date range format is validated (e.g., ISO 8601)",
+                "Usable format is a JSON array of objects with fields 'timestamp', 'price'",
+                "Exact error message when no data returned: 'No data available for the selected instrument and date range.'",
+                "Validation pattern for instrument names: matches regex '^[A-Z]{1,5}$'",
+                "Date range format: ISO 8601 date string 'YYYY-MM-DD' to 'YYYY-MM-DD'",
+                "Test case for instrument names that do not match the regex and for date ranges outside the ISO 8601 pattern",
+                "UI message when no data is returned: 'No data available for the selected instrument and date range.'"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US008b-01",
+            "title": "Execute Backtest Logic Against Retrieved Data",
+            "story_description": "As admin, I want to apply strategy rules to retrieved data. ADDED: 2026-02-06 - Split from US008 per review.",
+            "acceptance_criteria": [
+                "Apply strategy rules to retrieved data",
+                "Handle edge cases and missing data",
+                "Complete execution within reasonable time",
+                "Edge cases include missing fields, malformed data, and insufficient data points",
+                "Execution timeout is set to 30 seconds with graceful failure handling",
+                "Documented exception on timeout: raises TimeoutError with message 'Backtest execution exceeded 30 seconds'; logged via application logger with level WARNING and includes timestamp and strategy identifier."
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US008c-01",
+            "title": "Calculate Backtest Summary Statistics",
+            "story_description": "As admin, I want to compute total return, win rate, and other metrics. ADDED: 2026-02-06 - Split from US008 per review.",
+            "acceptance_criteria": [
+                "Compute total return, win rate, and other metrics",
+                "Format results for display",
+                "Store summary for later reference"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US008d-01",
+            "title": "Display Backtest Results on UI",
+            "story_description": "As admin, I want to show summary metrics in dashboard. ADDED: 2026-02-06 - Split from US008 per review.",
+            "acceptance_criteria": [
+                "Show summary metrics in dashboard",
+                "Allow user to view detailed results",
+                "Responsive layout"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US009",
+            "title": "View Backtest Summary",
+            "story_description": "As admin, I want to see statistics of a completed backtest. UPDATED: 2026-02-06 - Added summary details.",
+            "acceptance_criteria": [
+                "Summary includes key metrics",
+                "Accessible from backtest results page",
+                "Key metrics include total return, win rate, Sharpe ratio",
+                "UI location is a dashboard tab",
+                "Navigation link placed in results page header linking to '/dashboard'"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        }
+    ]
+}

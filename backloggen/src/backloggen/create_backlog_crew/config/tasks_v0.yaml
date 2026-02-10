@@ -1,0 +1,148 @@
+# =====================
+# TASKS WITH EXPLICIT TOOL USAGE
+# =====================
+requirement_analysis_task:
+  description: >
+    **TASK: Create detailed requirement document from the input**
+    **STEP1: 
+       Analyze the {user_requirements} and {tech_stack} provided.
+    
+    **STEP2: 
+      Think about how to structure the requirement document in markdown format.
+      Generate the requirement document in markdown format.
+  expected_output: >
+    Only the generted requirement document is expected in the output in markdown format.
+    No ```markdown or any kind of text is expected in the output.
+  agent: requirement_analyst
+
+backlog_creation_task:
+  description: >
+    **TASK: Create Backlog from Requirements**
+    **STEP 1: Create Backlog:**
+    Using the requirement document {requirement_doc} from context, create structured backlog with:
+    - User stories with title, description, acceptance criteria
+    - Story points (Fibonacci: 1,2,3,5,8,13)
+    - Priority: High/Medium/Low
+    
+    **STEP 2: Output:**
+      The backlog in JSON string format
+      No ```json or any kind of text is expected in the output.
+  expected_output: |
+    Only The backlog content is expected in the output in JSON string format.
+    No ```json or any kind of text is expected in the output.
+  agent: backlog_creator_agent
+
+
+backlog_review_task:
+  description: >
+    **BACKLOG REVIEW TASK**
+    **INSTRUCTIONS:**
+    Conduct a thorough requirement as well as technical review of the product backlog.
+    Anything missing related to any of the below focus areas please add as stories in the appropriate epic.
+    Any epics or stories that are not detailed based on the below focus areas should be explored.
+    Any stories that are beyond 10 story points should be analyzed and broken down to multiple stories which are 
+      implementable and properly scoped. 
+    if providing story number, make sure there is no duplicate story number.
+    Provide actionable specific feedback that can be easily implemented.
+    
+    **BACKLOG TO REVIEW:**
+    backlog from the context {current_backlog}
+    
+    **FRONTEND-SPECIFIC AND BACKEND-SPECIFIC FOCUS AREAS:**
+    1. **UI/UX Design:**
+        - Are user flows logical and intuitive?
+        - Is the UI consistent across features?
+        - Are accessibility requirements considered?
+    
+    2. **Component Architecture:**
+        - Are components reusable and properly scoped?
+        - Is state management clearly defined?
+        - Are performance considerations addressed (lazy loading, code splitting)?
+    
+    3. **Technical Implementation:**
+        - Are frontend technologies clearly specified?
+        - Are browser compatibility requirements defined?
+        - Is responsive design properly scoped?
+    
+    4. **User Experience:**
+        - Are loading states and error handling defined?
+        - Are animations/transitions specified where needed?
+        - Is the information architecture logical?
+
+    5. **API Design:**
+        - Are API endpoints clearly defined?
+        - Are request/response schemas specified?
+        - Are error handling strategies documented?
+    
+    6. **Database Architecture:**
+        - Are database schemas and relationships clear?
+        - Are query performance considerations addressed?
+        - Is data migration strategy considered?
+    
+    7. **System Architecture:**
+        - Are service boundaries well-defined?
+        - Are microservices/APIs properly scoped?
+        - Are scalability requirements specified?
+    
+    8. **Security & Operations:**
+        - Are authentication/authorization flows defined?
+        - Are data privacy requirements addressed?
+        - Are monitoring/logging requirements specified?
+    
+    *** IMPORTANT ***
+    9. Reviews about Accessibility requirements, Security requirements, Reusability, browser compatibility, query performance, 
+       performance, migration, scalability, or any other non-functional requirements 
+       should be **STRICTLY AVOIDED**.
+    
+    **YOUR OUTPUT MUST:**
+    - Be a structured backlog_review JSON object
+    
+    **** STRICTLY AVOID **** thought process or any other text in the output.
+  expected_output: >
+    A valid backlog_review JSON object with backend-specific feedback.
+    No text like "```json" or any other kind of text is expected in the output. 
+    **** STRICTLY AVOID **** thought process or any other text in the output.
+  agent: backlog_review_agent
+
+backlog_update_task:
+  description: >
+    **BACKLOG UPDATE TASK**
+    
+    **CRITICAL INSTRUCTIONS:**
+    1. PRESERVE ALL EXISTING EPICS AND STORIES - Do not remove or delete any existing epics or user stories from the current backlog.
+    2. ONLY ADD AND MODIFY - Your task is to enhance the backlog by adding new items and updating existing ones based on review feedback.
+    3. PROCESS THE REVIEW COMMENT SYSTEMATICALLY - For each review item in the REVIEW LIST:
+       a. Identify which existing epic/story it relates to
+       b. If no existing item covers it, create new stories/epics as needed
+       c. Update descriptions and acceptance criteria if needed by the review comment
+    4. TRACK ALL CHANGES - Document modifications in description fields with: "UPDATED: [Date] - [Reason based on review]"
+       For new items: "ADDED: [Date] - [Reason based on review]"
+    5. MAINTAIN COMPLETENESS - Ensure the final backlog contains ALL original items plus new ones. Size should INCREASE, not stay the same.
+    
+    **CURRENT BACKLOG (to update):**
+    current backlog {current_backlog} from the context
+    
+    **BACKLOG REVIEW (instructions):**
+    review list {temp_review_list} from the context
+    
+    **EXPECTED OUTCOME:**
+    - Every review comment visibly addressed in acceptance criteria or new items
+    - All original items preserved and enhanced
+    - Clear documentation of changes
+    
+    **DOCUMENTATION FORMAT:**
+    In description fields, use:
+    - For updates: "UPDATED: [YYYY-MM-DD] - [Specific review category addressed]", go on appending to the existing description.
+    - For new items: "ADDED: [YYYY-MM-DD] - [Specific review category addressed]", go on appending to the existing description.
+
+    *****IMPORTANT******. 
+      If you do not get the current backlog or the backlog review from the context, output an error message
+
+    **** STRICTLY AVOID **** thought process or any other text in the output.
+  expected_output: >
+    A complete JSON object of the updated product backlog that includes:
+    1. All original epics and stories (preserved)
+    2. New epics/stories added to address review feedback
+    3. Updated descriptions and acceptance criteria showing enhancements
+    4. **** STRICTLY AVOID **** thought process or any other text in the output.
+  agent: backlog_update_agent

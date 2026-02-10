@@ -1,0 +1,193 @@
+# =====================
+# TASKS WITH EXPLICIT TOOL USAGE
+# =====================
+backlog_review_task:
+  description: >
+   **EPIC-SPECIFIC BACKLOG REVIEW TASK**
+   **INSTRUCTIONS:**
+      Conduct a focused requirement and technical review of a SINGLE EPIC from the product backlog.
+      Analyze only the provided epic and its child stories - do not review unrelated backlog items.
+   **EPIC TO REVIEW:**
+      {current_epic} from the context (must contain epic ID, name, description, and all child stories)
+      project id is {project_id} and backlog_id is {backlog_id}
+
+   **PROJECT CONSTRAINTS (CRITICAL CONTEXT):**
+         1. Single-user application where the user is also the admin
+         2. No scaling requirements - built for exactly one user, no scalability required
+         3. Authentication required but only for single user (basic auth, no distributed auth, token scaling, or recovery management)
+         4. Web-based application only (no mobile app required)
+         5. No audit logging requirements,accessibility requirements,security requirements, no concurrent logins
+         6. No lifecycle management or rate limiting required
+         7. No large infrastructure requirements (simple deployment)
+         8. No geographic distribution or scaling requirements
+         9. No data partitioning, exporting, or importing required
+         10. Non Functional performance criteria is out of scope
+         11. Tech stack: Python and related technologies only 
+            (Flask/Django, SQLite/PostgreSQL, etc.)
+
+   **PRIMARY REVIEW OBJECTIVES:**
+      1. **REQUIREMENT COMPLETENESS CHECK:**
+            - Identify functional gaps in the epic's scope
+            - Verify user stories cover all required user journeys for single admin user
+            - Check for missing edge cases and error scenarios
+
+      2. **STORY SIZE OPTIMIZATION:**
+            - Flag any story exceeding 10 story points
+            - Suggest logical breakdown points for large stories
+            - Ensure each resulting story is independently implementable and testable
+
+      3. **IMPLEMENTATION CLARITY:**
+            - Review acceptance criteria for specificity and testability
+            - Identify ambiguous requirements needing clarification
+            - Ensure technical constraints are documented appropriately for single-user Python web app
+
+   **REVIEW FOCUS AREAS (Select 3-5 most relevant):**
+      Choose ONLY areas relevant to Python web application development and the provided EPIC for single admin user:
+
+      A. **FRONTEND-CENTRIC EPICS:**
+            - UI/UX flow completeness for admin user
+            - Component reusability and state management
+            - Responsive design requirements (web only)
+            - User interaction error handling
+
+      B. **BACKEND-CENTRIC EPICS:**
+            - API endpoint design (simple, single-user focused)
+            - Data model relationships and validation
+            - Service boundaries and error handling
+            - Background processing requirements (if any)
+
+      C. **FULL-STACK EPICS:**
+            - End-to-end user journey coverage for admin
+            - API-client data synchronization
+            - Loading states and user feedback
+            - Simple authentication flow for single user
+
+   **STORY NUMBERING INSTRUCTIONS:**
+            1. Use format: [EPIC_ID]-[SEQUENCE]
+            2. Example: If epic is EPIC-101, new stories would be EPIC-101-01, EPIC-101-02
+            3. Verify no duplicates within the epic
+            4. Maintain original story IDs when not breaking down
+
+   **FEEDBACK CHARACTERISTICS:**
+            - Actionable and specific (not generic)
+            - Tied to specific existing stories or epic objectives
+            - Includes concrete examples or missing scenarios
+            - Provides clear implementation guidance within Python web app constraints
+
+   **OUTPUT REQUIREMENTS:**
+            - Structured JSON object only
+            - No explanatory text or markdown formatting
+            - Directly usable for backlog refinement
+
+   **EXPECTED FEEDBACK CATEGORIES:**
+            1. Missing requirements needing new stories (within single-user context)
+            2. Overly large stories needing breakdown
+            3. Unclear acceptance criteria needing refinement
+            4. Technical implementation gaps for Python web app
+            5. User experience flow issues for admin user
+
+   **CRITICAL INSTRUCTION:**
+      If the provided epic is incomplete or missing child stories, output an error message in the JSON format.
+      project id is {project_id} and backlog_id is {backlog_id}
+    
+  expected_output: >
+    A valid backlog_review JSON object with backend-specific feedback.
+    No text like "```json" or any other kind of text is expected in the output. 
+    **** STRICTLY AVOID **** 
+    - Thought processes or explanations outside JSON
+    - Generic feedback not tied to specific stories
+    - Comments on excluded areas (security, accessibility, etc.)
+    - Duplicate story IDs within the epic
+  agent: backlog_review_agent
+
+backlog_update_task:
+  description: >
+      **EPIC UPDATE TASK**
+      **CRITICAL INSTRUCTIONS:**
+         1. TARGETED EPIC UPDATE - Focus specifically on the epic mentioned in the review feedback.
+         2. PRESERVE EPIC CORE STRUCTURE - Maintain the epic's foundational structure, relationships, and existing stories.
+         3. PROCESS EPIC-SPECIFIC REVIEW FEEDBACK - For each review item:
+            a. Analyze how it impacts epic-level attributes (scope, objectives, outcomes, metrics)
+            b. Update epic description, success criteria, and business value if required
+            c. Create new child stories or modify existing ones to address the feedback
+         4. MAINTAIN CONSISTENCY ACROSS STORIES - Ensure all child stories align with updated epic objectives
+         5. DOCUMENT EPIC EVOLUTION - Track changes at epic level with clear versioning
+
+      **PROJECT CONSTRAINTS (MUST ENFORCE):**
+         1. Single-user application where the user is also the admin
+         2. No scaling requirements - built for exactly one user, no scalability required
+         3. Authentication required but only for single user (basic auth, no distributed auth, token scaling, or recovery management)
+         4. Web-based application only (no mobile app required)
+         5. No audit logging requirements,accessibility requirements,security requirements, no concurrent logins
+         6. No lifecycle management or rate limiting required
+         7. No large infrastructure requirements (simple deployment)
+         8. No geographic distribution or scaling requirements
+         9. No data partitioning, exporting, or importing required
+         10. Non Functional performance criteria is out of scope
+         11. Tech stack: Python and related technologies only 
+            (Flask/Django, SQLite/PostgreSQL, etc.)
+
+      **REQUIRED INPUTS:**
+         - Current epic details including all child stories {current_epic}
+         - Epic-specific review feedback {backlog_review}
+
+      **UPDATE PROCESS:**
+         1. EPIC ANALYSIS PHASE:
+            - Review current epic description, objectives, success criteria
+            - Map all existing child stories to epic objectives
+            - Identify gaps or misalignments based on review feedback
+            - ENSURE ALL UPDATES RESPECT SINGLE-USER, WEB-ONLY, PYTHON-CONSTRAINTS
+
+         2. EPIC ENHANCEMENT PHASE:
+            - Update epic description to reflect refined scope (simplified for single user)
+            - Adjust success criteria and business metrics if needed
+            - Modify epic objectives to address review feedback within constraints
+            - Add/update epic-level constraints (single user, Python web app, no scaling)
+
+         3. STORY ALIGNMENT PHASE:
+            - Review all existing child stories for alignment with single-user context
+            - Update story acceptance criteria to support new epic objectives
+            - Create new stories to fill identified gaps (within constraints)
+            - Ensure story sequencing supports revised epic outcomes
+            - REMOVE ANY STORIES/REQUIREMENTS RELATED TO: mobile, scaling, audit logging, rate limiting, distributed systems, data partitioning
+
+         4. VALIDATION PHASE:
+            - Verify all review feedback is addressed
+            - Ensure epic-story hierarchy remains logical
+            - Confirm acceptance criteria are testable and measurable
+            - VALIDATE ALL UPDATES COMPLY WITH PROJECT CONSTRAINTS
+
+      **DOCUMENTATION STANDARDS:**
+         Epic Description Updates:
+            - "EPIC UPDATE: [YYYY-MM-DD] - [Specific review category addressed]"
+            - "SCOPE REFINEMENT: [Reason for change] - Single-user context enforced"
+            - "OBJECTIVES ENHANCED: [How objectives were updated within constraints]"
+
+         Story Creation/Updates:
+            - "ADDED: [YYYY-MM-DD] - Supports epic objective [X] addressing [review feedback] within single-user context"
+            - "UPDATED: [YYYY-MM-DD] - Aligned with refined epic scope for [specific area] - Python web app constraints applied"
+            - "REMOVED: [YYYY-MM-DD] - Requirement excluded per project constraints (mobile/scaling/audit/etc.)"
+
+      **QUALITY CHECKS:**
+         - All epic objectives have supporting stories
+         - Success criteria are measurable and testable
+         - Business value is clearly articulated
+         - Dependencies and constraints are documented
+         - Timeline implications are considered
+         - ALL UPDATES RESPECT SINGLE-USER, WEB-ONLY, PYTHON-CONSTRAINTS
+
+      **CRITICAL:**
+         - If epic details or review feedback is missing, request the specific information needed.
+         - All updates must respect: Single admin user, web-only, Python stack, no scaling/distribution/audit requirements.
+    
+  expected_output: >
+    A complete JSON object of the enhanced epic containing:
+    1. Epic ID and name
+    2. Updated epic description with change documentation
+    3. Revised objectives and success criteria
+    4. Original stories with updates documented
+    5. New stories with clear epic alignment
+    6. All acceptance criteria addressing review feedback
+    
+    Output must be valid JSON only.
+  agent: backlog_update_agent

@@ -1,0 +1,95 @@
+{
+    "epic_id": "E007",
+    "epic_title": "UI/UX Framework",
+    "epic_description": "EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US020 - Specified component naming convention and versioning approach. EPIC UPDATE: 2026-02-06 - Implementation Guidance - US021 - Defined navigation link URLs and active state styling. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US026 - Defined ARIA role values and auto-dismiss timeout duration. EPIC UPDATE: 2026-02-06 - Implementation Guidance - US027 - Specified CSS class names and ARIA live region role. EPIC UPDATE: 2026-02-06 - Missing Requirements - US037 - Provided specific test scripts and defined supported browser version numbers. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.",
+    "user_stories": [
+        {
+            "story_id": "US020",
+            "title": "Define UI Component Library",
+            "story_description": "As admin, I want a documented library of reusable UI components. UPDATED: 2026-02-06 - Added component library details.",
+            "acceptance_criteria": [
+                "Create a documented library of reusable UI components (buttons, inputs, charts)",
+                "All components follow consistent styling guidelines",
+                "Components can be imported and used across pages",
+                "Specify component naming convention and versioning approach.",
+                "Specify component naming convention using BEM format (e.g., btn-primary, input-text).",
+                "Use semantic versioning for component library (e.g., v1.0, v1.1) with increment rules."
+            ],
+            "story_points": 5,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US021",
+            "title": "Implement Consistent Navigation Layout",
+            "story_description": "As admin, I want a consistent navigation layout across the application. UPDATED: 2026-02-06 - Added navigation details.",
+            "acceptance_criteria": [
+                "Top navigation bar with brand logo and links",
+                "Responsive layout adapts to window size",
+                "Navigation persists across pages",
+                "Define navigation link URLs and active state styling.",
+                "Define concrete URL paths for each navigation link (e.g., /dashboard, /settings).",
+                "Describe active link styling, e.g., highlight with #007bff."
+            ],
+            "story_points": 3,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US026",
+            "title": "Implement Error Toast Component",
+            "story_description": "ADDED: 2026-02-06 - Added error toast component story per UI/UX feedback. UPDATED: 2026-02-06 - Linked to E007 per UI/UX feedback.",
+            "acceptance_criteria": [
+                "Display toast message for errors",
+                "Auto-dismiss after configurable time",
+                "Accessible via ARIA roles.",
+                "Define specific ARIA role values (e.g., role='alert') for the toast component.",
+                "Set auto-dismiss timeout duration, e.g., 5 seconds, with fallback behavior."
+            ],
+            "story_points": 3,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US027",
+            "title": "Implement Loading Spinner Component",
+            "story_description": "ADDED: 2026-02-06 - Added loading spinner component story per UI/UX feedback. UPDATED: 2026-02-06 - Linked to E007 per UI/UX feedback.",
+            "acceptance_criteria": [
+                "Show spinner during data fetch",
+                "Hide spinner when data ready",
+                "Accessible via ARIA.",
+                "Provide exact CSS class names for spinner (e.g., .loading-spinner) for the spinner component.",
+                "Specify ARIA live region role (e.g., aria-live='polite')."
+            ],
+            "story_points": 2,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US028",
+            "title": "Implement Accessible Error Message Handling",
+            "story_description": "ADDED: 2026-02-06 - Added accessible error message handling story per UI/UX feedback. UPDATED: 2026-02-06 - Linked to E007 per UI/UX feedback.",
+            "acceptance_criteria": [
+                "Error messages announced via screen reader",
+                "Proper ARIA roles and attributes",
+                "Consistent styling.",
+                "List exact supported browser versions (e.g., Chrome >=120, Firefox >=120, Edge >=120).",
+                "Provide sample test scripts for each version."
+            ],
+            "story_points": 3,
+            "priority": "Low"
+        },
+        {
+            "story_id": "US037",
+            "title": "Specify Browser Compatibility",
+            "story_description": "ADDED: 2026-02-06 - Added per review requirement for browser compatibility. UPDATED: 2026-02-06 - Added explicit test cases for Chrome, Firefox, Edge and documented compatibility matrix per review.",
+            "acceptance_criteria": [
+                "Specify supported browsers: Chrome, Firefox, Edge",
+                "Test application on Chrome 124, Firefox 123, Edge 124",
+                "Document compatibility matrix with supported browser versions",
+                "Test cases cover rendering and functionality on each browser",
+                "Provide specific test scripts and define supported browser version numbers.",
+                "List exact supported browser versions (e.g., Chrome >=120, Firefox >=120, Edge >=120).",
+                "Provide sample test scripts for each version."
+            ],
+            "story_points": 2,
+            "priority": "Low"
+        }
+    ]
+}

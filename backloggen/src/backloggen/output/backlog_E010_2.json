@@ -1,0 +1,22 @@
+{
+    "epic_id": "E010",
+    "epic_title": "Standardized Error Documentation",
+    "epic_description": "Manage storage of backtest results and trade journal entries.\n\nEPIC UPDATE: 2026-02-06 - Missing Requirements - Added new story US024-01 to test migration scripts.\nEPIC UPDATE: 2026-02-06 - Implementation Clarity - Updated US024 acceptance criteria to define versioning scheme and script naming conventions.\nEPIC UPDATE: 2026-02-06 - Technical Implementation Gap - Specified use of Alembic for migrations.\nEPIC UPDATE: 2026-02-06 - User Experience Flow Issue - Added UI integration story.\nSCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.\nEPIC UPDATE: 2026-02-06 - Implementation Clarity - US035 - Added explicit example of valid error JSON: { error: 'VALIDATION_ERROR', message: 'Invalid instrument symbol' } with only 'error' and 'message' fields.\nEPIC UPDATE: 2026-02-06 - Validation Rules - US035 - Specified that only 'error' and 'message' keys are allowed, both must be strings.\nEPIC UPDATE: 2026-02-06 - Cross\u2011Story Reference - US035 - Required that all order\u2011related stories' acceptance criteria include a reference to this documentation.",
+    "user_stories": [
+        {
+            "story_id": "US035",
+            "title": "Document Standardized Error JSON Format and Complete Error Code List",
+            "story_description": "As admin, I want a formal definition of the standardized error JSON format and a complete list of allowed error codes. UPDATED: 2026-02-06 - Removed references to US033 and US034 per review.",
+            "acceptance_criteria": [
+                "Specify exact JSON structure: { error: '<code>', message: '<description>' } with no additional fields",
+                "List the complete set of allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR",
+                "Reference this documentation in acceptance criteria of all order\u2011related stories",
+                "Provide explicit example of a valid error JSON response: { error: 'VALIDATION_ERROR', message: 'Invalid instrument symbol' } with only 'error' and 'message' fields",
+                "Specify validation rules: only 'error' and 'message' keys are allowed, both must be strings",
+                "Ensure all order\u2011related stories' acceptance criteria include a reference to this documentation"
+            ],
+            "story_points": 1,
+            "priority": "Low"
+        }
+    ]
+}

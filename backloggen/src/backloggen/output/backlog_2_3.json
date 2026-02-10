@@ -1,0 +1,589 @@
+{
+    "project_name": "Zerodha Automated Trading Platform (Single User)",
+    "project_summary": "A single-admin web application that securely integrates with Zerodha APIs, provides real-time market data, strategy configuration, automated order execution, risk controls, portfolio dashboard, and basic compliance, all built with Python and React.",
+    "epics": [
+        {
+            "epic_id": "E001",
+            "epic_title": "Authentication & Session Management",
+            "epic_description": "Handle secure login, credential storage, and session management for the single admin user.",
+            "user_stories": [
+                {
+                    "story_id": "US001",
+                    "title": "Secure Credential Storage",
+                    "story_description": "As admin, I want to store Zerodha API credentials securely. UPDATED: 2026-02-06 - Initial implementation for secure storage.",
+                    "acceptance_criteria": [
+                        "Credentials are encrypted in local storage",
+                        "Retrieved credentials can be used for API calls",
+                        "No plaintext credentials are exposed"
+                    ],
+                    "story_points": 3,
+                    "priority": "High"
+                },
+                {
+                    "story_id": "US002",
+                    "title": "Login and Logout",
+                    "story_description": "As admin, I want to log in and out of the application using session cookies. UPDATED: 2026-02-06 - Added session management details.",
+                    "acceptance_criteria": [
+                        "Successful login redirects to protected area",
+                        "Logout clears session cookie",
+                        "Unauthenticated access blocks protected routes"
+                    ],
+                    "story_points": 2,
+                    "priority": "High"
+                },
+                {
+                    "story_id": "US003",
+                    "title": "Session Persistence",
+                    "story_description": "As admin, I want the application to maintain my session across page reloads. UPDATED: 2026-02-06 - Added persistence details.",
+                    "acceptance_criteria": [
+                        "Session cookie persists until explicit logout or browser close",
+                        "Protected routes inaccessible when session expires"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                }
+            ]
+        },
+        {
+            "epic_id": "E002",
+            "epic_title": "Market Data Integration",
+            "epic_description": "Stream live market data from Zerodha and display it to the admin.",
+            "user_stories": [
+                {
+                    "story_id": "US004",
+                    "title": "Subscribe to WebSocket Market Data",
+                    "story_description": "As admin, I want the system to subscribe to Zerodha WebSocket streams for stocks, indices, and derivatives. UPDATED: 2026-02-06 - Added WebSocket details.",
+                    "acceptance_criteria": [
+                        "WebSocket connection established",
+                        "Receives live updates for subscribed instruments",
+                        "Handles disconnection gracefully"
+                    ],
+                    "story_points": 5,
+                    "priority": "High"
+                },
+                {
+                    "story_id": "US005a",
+                    "title": "Implement Chart Component",
+                    "story_description": "As admin, I want live data to be visualized using Chart.js/D3.js. UPDATED: 2026-02-06 - Added charting details. UPDATED: 2026-02-06 - Split per review",
+                    "acceptance_criteria": [
+                        "Implement chart component using Chart.js/D3.js",
+                        "Display placeholder data",
+                        "Component can be rendered on page"
+                    ],
+                    "story_points": 3,
+                    "priority": "High"
+                },
+                {
+                    "story_id": "US005b",
+                    "title": "Integrate WebSocket Data into Chart",
+                    "story_description": "As admin, I want live data to be visualized using Chart.js/D3.js. UPDATED: 2026-02-06 - Added charting details. UPDATED: 2026-02-06 - Split per review",
+                    "acceptance_criteria": [
+                        "Receive live market data from WebSocket subscription",
+                        "Pass data to chart component",
+                        "Update chart in real-time"
+                    ],
+                    "story_points": 3,
+                    "priority": "High"
+                },
+                {
+                    "story_id": "US005c",
+                    "title": "Implement Responsive Layout for Charts",
+                    "story_description": "As admin, I want live data to be visualized using Chart.js/D3.js. UPDATED: 2026-02-06 - Added charting details. UPDATED: 2026-02-06 - Split per review",
+                    "acceptance_criteria": [
+                        "Chart component adapts to window size",
+                        "Maintains readability on different devices",
+                        "Responsive behavior verified"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                }
+            ]
+        },
+        {
+            "epic_id": "E003",
+            "epic_title": "Strategy Management & Backtesting",
+            "epic_description": "Create, configure, test, and save trading strategies.",
+            "user_stories": [
+                {
+                    "story_id": "US006",
+                    "title": "Create and Edit Strategy Definitions",
+                    "story_description": "As admin, I want to create and edit strategy configurations. UPDATED: 2026-02-06 - Added UI configuration details.",
+                    "acceptance_criteria": [
+                        "Can add strategy name, selected instruments, entry/exit rules via UI",
+                        "Changes are saved to local storage",
+                        "Edited strategy appears in list"
+                    ],
+                    "story_points": 5,
+                    "priority": "High"
+                },
+                {
+                    "story_id": "US007",
+                    "title": "Save Strategy Locally",
+                    "story_description": "As admin, I want to persist strategy definitions locally. UPDATED: 2026-02-06 - Added persistence details.",
+                    "acceptance_criteria": [
+                        "Saved strategy appears in list after application restart",
+                        "Retrieved strategy matches saved definition"
+                    ],
+                    "story_points": 3,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US008a",
+                    "title": "Retrieve Historical Data for Backtest",
+                    "story_description": "As admin, I want to retrieve stored historical market data for backtesting. ADDED: 2026-02-06 - Split from US008 per review.",
+                    "acceptance_criteria": [
+                        "Query TimescaleDB for historical price data",
+                        "Support selection of instrument(s) and date range",
+                        "Return data in usable format"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US008b",
+                    "title": "Execute Backtest Logic Against Retrieved Data",
+                    "story_description": "As admin, I want to apply strategy rules to retrieved data. ADDED: 2026-02-06 - Split from US008 per review.",
+                    "acceptance_criteria": [
+                        "Apply strategy rules to retrieved data",
+                        "Handle edge cases and missing data",
+                        "Complete execution within reasonable time"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US008c",
+                    "title": "Calculate Backtest Summary Statistics",
+                    "story_description": "As admin, I want to compute total return, win rate, and other metrics. ADDED: 2026-02-06 - Split from US008 per review.",
+                    "acceptance_criteria": [
+                        "Compute total return, win rate, and other metrics",
+                        "Format results for display",
+                        "Store summary for later reference"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US008d",
+                    "title": "Display Backtest Results on UI",
+                    "story_description": "As admin, I want to show summary metrics in dashboard. ADDED: 2026-02-06 - Split from US008 per review.",
+                    "acceptance_criteria": [
+                        "Show summary metrics in dashboard",
+                        "Allow user to view detailed results",
+                        "Responsive layout"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US009",
+                    "title": "View Backtest Summary",
+                    "story_description": "As admin, I want to see statistics of a completed backtest. UPDATED: 2026-02-06 - Added summary details.",
+                    "acceptance_criteria": [
+                        "Summary includes key metrics",
+                        "Accessible from backtest results page"
+                    ],
+                    "story_points": 3,
+                    "priority": "Medium"
+                }
+            ]
+        },
+        {
+            "epic_id": "E004",
+            "epic_title": "Order Execution & Risk Management",
+            "epic_description": "Translate strategy triggers into orders and manage risk parameters. UPDATED: 2026-02-06 - Consolidated error documentation to US035 and removed references to US033.",
+            "user_stories": [
+                {
+                    "story_id": "US010",
+                    "title": "Validate Order Parameters Before Submission",
+                    "story_description": "As admin, I want to validate order fields before sending. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review and enforced exact error JSON format",
+                    "acceptance_criteria": [
+                        "Submission blocked if required fields missing or invalid",
+                        "Errors returned in exact JSON format { error: '<code>', message: '<description>' } with no additional fields",
+                        "Allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR as per US035",
+                        "Valid orders proceed to submission"
+                    ],
+                    "story_points": 3,
+                    "priority": "High"
+                },
+                {
+                    "story_id": "US011a",
+                    "title": "Construct Order Request",
+                    "story_description": "ADDED: 2026-02-06 - Broke US011 into smaller stories per review",
+                    "acceptance_criteria": [
+                        "Build order payload with required fields",
+                        "Validate payload structure against schema"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US011b",
+                    "title": "Send Order to Kite API and Handle Response",
+                    "story_description": "ADDED: 2026-02-06 - Broke US011 into smaller stories per review",
+                    "acceptance_criteria": [
+                        "Send request to Kite API",
+                        "If error, return error JSON with allowed codes",
+                        "No automatic retries"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US011c",
+                    "title": "Update UI with Order Status",
+                    "story_description": "ADDED: 2026-02-06 - Broke US011 into smaller stories per review",
+                    "acceptance_criteria": [
+                        "Display order status in UI",
+                        "Show success or error message"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US012",
+                    "title": "Configure Position Sizing and Stop-Loss Limits",
+                    "story_description": "As admin, I want to set position size, stop-loss, and exposure limits per strategy. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review",
+                    "acceptance_criteria": [
+                        "User can input numeric limits",
+                        "System enforces limits on order generation",
+                        "Orders exceeding limits are rejected with message"
+                    ],
+                    "story_points": 5,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US013",
+                    "title": "Monitor Order Execution and Errors",
+                    "story_description": "As admin, I want real-time feedback on order submission results. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review",
+                    "acceptance_criteria": [
+                        "Order status displayed in UI",
+                        "Errors returned in exact JSON format { error: '<code>', message: '<description>' } with no additional fields",
+                        "Allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR as per US035",
+                        "No automatic retries"
+                    ],
+                    "story_points": 3,
+                    "priority": "Medium"
+                }
+            ]
+        },
+        {
+            "epic_id": "E005",
+            "epic_title": "Portfolio Dashboard & Trade Journal",
+            "epic_description": "Provide overview of holdings, P&L, and log executed trades.",
+            "user_stories": [
+                {
+                    "story_id": "US014",
+                    "title": "Display Portfolio Overview",
+                    "story_description": "As admin, I want a dashboard showing current positions, P&L, and performance metrics. UPDATED: 2026-02-06 - Added dashboard details.",
+                    "acceptance_criteria": [
+                        "Dashboard loads with live data",
+                        "Metrics accurately reflect holdings",
+                        "Visual layout is clear"
+                    ],
+                    "story_points": 5,
+                    "priority": "High"
+                },
+                {
+                    "story_id": "US015",
+                    "title": "Log Executed Trades to Trade Journal",
+                    "story_description": "As admin, I want every executed trade to be automatically logged. UPDATED: 2026-02-06 - Added logging details.",
+                    "acceptance_criteria": [
+                        "Trade details (timestamp, instrument, quantity, price, pnl) stored",
+                        "Entries visible in journal list"
+                    ],
+                    "story_points": 3,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US016",
+                    "title": "Show Trade Journal Entries",
+                    "story_description": "As admin, I want to review past trade journal entries. UPDATED: 2026-02-06 - Added entry viewing details.",
+                    "acceptance_criteria": [
+                        "List displays entries with filters",
+                        "Clicking an entry shows detailed view"
+                    ],
+                    "story_points": 2,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US017",
+                    "title": "Send Real-Time Alerts and Notifications",
+                    "story_description": "As admin, I want browser or email notifications when strategy conditions trigger or errors occur. UPDATED: 2026-02-06 - Updated per review feedback to reference only US035 and remove US033.",
+                    "acceptance_criteria": [
+                        "Notification appears for triggers or errors",
+                        "Configurable email option",
+                        "Message includes relevant information"
+                    ],
+                    "story_points": 5,
+                    "priority": "High"
+                },
+                {
+                    "story_id": "US025",
+                    "title": "Integrate Backtest Summary into Portfolio Dashboard",
+                    "story_description": "As admin, I want backtest summary metrics to be displayed on the portfolio dashboard for integrated reporting. This story depends on completion of US024, US008, and US009. UPDATED: 2026-02-06 - Trimmed acceptance criteria to essential functional statements per review.",
+                    "acceptance_criteria": [
+                        "Backtest summary data retrieved from storage and presented within portfolio overview",
+                        "Metrics such as total return and win rate are shown",
+                        "Dashboard updates automatically when a new backtest completes",
+                        "Dependency from US025 to US024, US008, US009 is documented in tracking tool"
+                    ],
+                    "story_points": 3,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US038",
+                    "title": "Define API Versioning Strategy",
+                    "story_description": "ADDED: 2026-02-06 - Added per review requirement for API versioning. UPDATED: 2026-02-06 - Enhanced acceptance criteria to include explicit versioning scheme (e.g., /v1/, /v2/) and a deprecation schedule per review.",
+                    "acceptance_criteria": [
+                        "Define API versioning strategy using /v1/ endpoints",
+                        "Ensure backward compatibility for existing endpoints",
+                        "Document versioning approach and deprecation plan",
+                        "Use semantic versioning for API endpoints (e.g., /v1/, /v2/)",
+                        "Plan deprecation of /v1/ after two major releases"
+                    ],
+                    "story_points": 2,
+                    "priority": "Low"
+                },
+                {
+                    "story_id": "US039",
+                    "title": "Define API Request/Response Schemas",
+                    "story_description": "ADDED: 2026-02-06 - Added per review requirement for API request/response schemas. ADDED: 2026-02-06 - Added per review requirement for API request/response schemas. ADDED: 2026-02-06 - Added JSON schema examples per review.",
+                    "acceptance_criteria": [
+                        "Define JSON schema for each API endpoint",
+                        "Specify request and response structures",
+                        "Document versioning strategy aligned with /v1/, /v2/",
+                        "Ensure backward compatibility for existing endpoints",
+                        "Example request: { \"symbol\": \"INFY\", \"quantity\": 10 }",
+                        "Example response: { \"order_id\": \"12345\", \"status\": \"ACK\" }"
+                    ],
+                    "story_points": 3,
+                    "priority": "Low"
+                }
+            ]
+        },
+        {
+            "epic_id": "E006",
+            "epic_title": "Compliance & Modular Architecture",
+            "epic_description": "Implement basic regulatory compliance checks and design modular components. UPDATED: 2026-02-06 - Removed duplicate error documentation story US033 from this epic.",
+            "user_stories": [
+                {
+                    "story_id": "US018",
+                    "title": "Implement Basic Compliance Checks for Order Entry",
+                    "story_description": "As admin, I want the system to perform simple compliance validation before order submission. UPDATED: 2026-02-06 - Added compliance details.",
+                    "acceptance_criteria": [
+                        "Checks instrument eligibility and order size limits",
+                        "Blocks non-compliant orders",
+                        "Displays compliance message"
+                    ],
+                    "story_points": 3,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US019",
+                    "title": "Design Modular Architecture for Future Extensions",
+                    "story_description": "As admin, I want components to be separable for future enhancements. UPDATED: 2026-02-06 - Added architecture details.",
+                    "acceptance_criteria": [
+                        "Code organized into distinct modules (data ingestion, strategy engine, order manager, UI)",
+                        "Each module has clear interface",
+                        "Adding a new module does not break existing functionality"
+                    ],
+                    "story_points": 5,
+                    "priority": "Low"
+                },
+                {
+                    "story_id": "US030",
+                    "title": "Document Standardized Error Codes and Sample JSON",
+                    "story_description": "As admin, I want a documented set of error codes and sample JSON format for consistent error handling across order\u2011related stories. UPDATED: 2026-02-06 - Updated to reference US035 and removed reference to US033 per review.",
+                    "acceptance_criteria": [
+                        "Define error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR",
+                        "Provide sample JSON structure: { error: '<code>', message: '<description>' } with no additional fields",
+                        "Reference this documentation in acceptance criteria of all order\u2011related stories",
+                        "Documentation is consolidated in US035"
+                    ],
+                    "story_points": 2,
+                    "priority": "Low"
+                },
+                {
+                    "story_id": "US036",
+                    "title": "Define Module Interfaces for Data Ingestion, Strategy Engine, Order Manager, and UI",
+                    "story_description": "ADDED: 2026-02-06 - Added per review requirement for module interface definitions.",
+                    "acceptance_criteria": [
+                        "Define clear interfaces for data ingestion, strategy engine, order manager, and UI",
+                        "Each interface includes required methods and signatures",
+                        "Interfaces are documented and versioned",
+                        "Implementation follows defined contracts"
+                    ],
+                    "story_points": 3,
+                    "priority": "Low"
+                },
+                {
+                    "story_id": "US040",
+                    "title": "Define Module Interfaces for Data Ingestion, Strategy Engine, Order Manager, and UI",
+                    "story_description": "ADDED: 2026-02-06 - Added per review requirement for module interface definitions.",
+                    "acceptance_criteria": [
+                        "Define interface contract for data ingestion module with required methods",
+                        "Define interface contract for strategy engine module with required methods",
+                        "Define interface contract for order manager module with required methods",
+                        "Define interface contract for UI module with required methods",
+                        "Document method signatures, input/output types, and versioning strategy",
+                        "Ensure interfaces are backward compatible for future extensions"
+                    ],
+                    "story_points": 3,
+                    "priority": "Low"
+                }
+            ]
+        },
+        {
+            "epic_id": "E007",
+            "epic_title": "UI/UX Framework",
+            "epic_description": "Establish consistent UI components, styling, and navigation across the application.",
+            "user_stories": [
+                {
+                    "story_id": "US020",
+                    "title": "Define UI Component Library",
+                    "story_description": "As admin, I want a documented library of reusable UI components. UPDATED: 2026-02-06 - Added component library details.",
+                    "acceptance_criteria": [
+                        "Create a documented library of reusable UI components (buttons, inputs, charts)",
+                        "All components follow consistent styling guidelines",
+                        "Components can be imported and used across pages"
+                    ],
+                    "story_points": 5,
+                    "priority": "Medium"
+                },
+                {
+                    "story_id": "US021",
+                    "title": "Implement Consistent Navigation Layout",
+                    "story_description": "As admin, I want a consistent navigation layout across the application. UPDATED: 2026-02-06 - Added navigation details.",
+                    "acceptance_criteria": [
+                        "Top navigation bar with brand logo and links",
+                        "Responsive layout adapts to window size",
+                        "Navigation persists across pages"
+                    ],
+                    "story_points": 3,
+                    "priority": "Low"
+                },
+                {
+                    "story_id": "US026",
+                    "title": "Implement Error Toast Component",
+                    "story_description": "ADDED: 2026-02-06 - Added error toast component story per UI/UX feedback. UPDATED: 2026-02-06 - Linked to E007 per UI/UX feedback.",
+                    "acceptance_criteria": [
+                        "Display toast message for errors",
+                        "Auto-dismiss after configurable time",
+                        "Accessible via ARIA roles."
+                    ],
+                    "story_points": 3,
+                    "priority": "Low"
+                },
+                {
+                    "story_id": "US027",
+                    "title": "Implement Loading Spinner Component",
+                    "story_description": "ADDED: 2026-02-06 - Added loading spinner component story per UI/UX feedback. UPDATED: 2026-02-06 - Linked to E007 per UI/UX feedback.",
+                    "acceptance_criteria": [
+                        "Show spinner during data fetch",
+                        "Hide spinner when data ready",
+                        "Accessible via ARIA."
+                    ],
+                    "story_points": 2,
+                    "priority": "Low"
+                },
+                {
+                    "story_id": "US028",
+                    "title": "Implement Accessible Error Message Handling",
+                    "story_description": "ADDED: 2026-02-06 - Added accessible error message handling story per UI/UX feedback. UPDATED: 2026-02-06 - Linked to E007 per UI/UX feedback.",
+                    "acceptance_criteria": [
+                        "Error messages announced via screen reader",
+                        "Proper ARIA roles and attributes",
+                        "Consistent styling."
+                    ],
+                    "story_points": 3,
+                    "priority": "Low"
+                },
+                {
+                    "story_id": "US037",
+                    "title": "Specify Browser Compatibility",
+                    "story_description": "ADDED: 2026-02-06 - Added per review requirement for browser compatibility. UPDATED: 2026-02-06 - Added explicit test cases for Chrome, Firefox, Edge and documented compatibility matrix per review.",
+                    "acceptance_criteria": [
+                        "Specify supported browsers: Chrome, Firefox, Edge",
+                        "Test application on Chrome 124, Firefox 123, Edge 124",
+                        "Document compatibility matrix with supported browser versions",
+                        "Test cases cover rendering and functionality on each browser"
+                    ],
+                    "story_points": 2,
+                    "priority": "Low"
+                }
+            ]
+        },
+        {
+            "epic_id": "E008",
+            "epic_title": "Deployment & Monitoring",
+            "epic_description": "Set up simple deployment scripts and basic health monitoring for the application.",
+            "user_stories": [
+                {
+                    "story_id": "US022",
+                    "title": "Create Deployment Scripts",
+                    "story_description": "As admin, I want simple scripts to deploy the application. UPDATED: 2026-02-06 - Added deployment details.",
+                    "acceptance_criteria": [
+                        "Scripts automate build, test, and run steps",
+                        "Scripts are idempotent and documented",
+                        "Deployment can be triggered with a single command"
+                    ],
+                    "story_points": 3,
+                    "priority": "Low"
+                },
+                {
+                    "story_id": "US023",
+                    "title": "Add Health Check Endpoint",
+                    "story_description": "As admin, I want a basic health check endpoint. UPDATED: 2026-02-06 - Added health check details.",
+                    "acceptance_criteria": [
+                        "Endpoint returns status 200 when application is running",
+                        "Endpoint is accessible at /health",
+                        "Response includes simple health indicator"
+                    ],
+                    "story_points": 2,
+                    "priority": "Low"
+                }
+            ]
+        },
+        {
+            "epic_id": "E009",
+            "epic_title": "Data Persistence",
+            "epic_description": "Manage storage of backtest results and trade journal entries.",
+            "user_stories": [
+                {
+                    "story_id": "US024",
+                    "title": "Define Persistence Schema for Backtest Results and Trade Journal",
+                    "story_description": "As admin, I want to define the storage mechanism and schema for backtest results and trade journal entries. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review.",
+                    "acceptance_criteria": [
+                        "Specify SQLite tables for backtest results and trade journal entries",
+                        "Implement migration scripts with versioned schema (e.g., V1_0_0) and upgrade scripts",
+                        "Add foreign key constraints for referential integrity",
+                        "Create indexes on strategy_id and timestamp",
+                        "Document dependency from US025 to US024, US008, US009 in tracking tool"
+                    ],
+                    "story_points": 3,
+                    "priority": "Low"
+                }
+            ]
+        },
+        {
+            "epic_id": "E010",
+            "epic_title": "Standardized Error Documentation",
+            "epic_description": "Provide a single source of truth for error codes and JSON error format used across order\u2011related stories.",
+            "user_stories": [
+                {
+                    "story_id": "US035",
+                    "title": "Document Standardized Error JSON Format and Complete Error Code List",
+                    "story_description": "As admin, I want a formal definition of the standardized error JSON format and a complete list of allowed error codes. UPDATED: 2026-02-06 - Removed references to US033 and US034 per review.",
+                    "acceptance_criteria": [
+                        "Specify exact JSON structure: { error: '<code>', message: '<description>' } with no additional fields",
+                        "List the complete set of allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR",
+                        "Reference this documentation in acceptance criteria of all order\u2011related stories"
+                    ],
+                    "story_points": 1,
+                    "priority": "Low"
+                }
+            ]
+        }
+    ]
+}

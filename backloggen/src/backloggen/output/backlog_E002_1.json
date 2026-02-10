@@ -1,0 +1,64 @@
+{
+    "epic_id": "E002",
+    "epic_title": "Market Data Integration",
+    "epic_description": "EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US004 - Added explicit reconnection strategy and error handling for WebSocket disconnection. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US005b - Added criteria for handling malformed or incomplete data payloads and backpressure handling. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US005a - Specified placeholder data as static JSON and renderable via Flask template endpoint. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US005c - Defined responsive breakpoints and CSS techniques, and added test case for window resizing. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.",
+    "user_stories": [
+        {
+            "story_id": "US004",
+            "title": "Subscribe to WebSocket Market Data",
+            "story_description": "As admin, I want the system to subscribe to Zerodha WebSocket streams for stocks, indices, and derivatives. UPDATED: 2026-02-06 - Added WebSocket details.",
+            "acceptance_criteria": [
+                "WebSocket connection established",
+                "Receives live updates for subscribed instruments",
+                "Handles disconnection gracefully",
+                "Implements reconnection strategy with exponential backoff up to 5 attempts",
+                "Handles error when connection fails to establish, with clear error message"
+            ],
+            "story_points": 5,
+            "priority": "High"
+        },
+        {
+            "story_id": "US005a",
+            "title": "Implement Chart Component",
+            "story_description": "As admin, I want live data to be visualized using Chart.js/D3.js. UPDATED: 2026-02-06 - Added charting details. UPDATED: 2026-02-06 - Split per review",
+            "acceptance_criteria": [
+                "Implement chart component using Chart.js/D3.js",
+                "Display placeholder data",
+                "Component can be rendered on page",
+                "Placeholder data must be a static JSON object",
+                "Component must be renderable via a Flask template endpoint"
+            ],
+            "story_points": 3,
+            "priority": "High"
+        },
+        {
+            "story_id": "US005b",
+            "title": "Integrate WebSocket Data into Chart",
+            "story_description": "As admin, I want live data to be visualized using Chart.js/D3.js. UPDATED: 2026-02-06 - Added charting details. UPDATED: 2026-02-06 - Split per review",
+            "acceptance_criteria": [
+                "Receive live market data from WebSocket subscription",
+                "Pass data to chart component",
+                "Update chart in real-time",
+                "Handle malformed or incomplete data payloads gracefully",
+                "Apply backpressure to prevent chart updates when data rate exceeds rendering capacity"
+            ],
+            "story_points": 3,
+            "priority": "High"
+        },
+        {
+            "story_id": "US005c",
+            "title": "Implement Responsive Layout for Charts",
+            "story_description": "As admin, I want live data to be visualized using Chart.js/D3.js. UPDATED: 2026-02-06 - Added charting details. UPDATED: 2026-02-06 - Split per review",
+            "acceptance_criteria": [
+                "Chart component adapts to window size",
+                "Maintains readability on different devices",
+                "Responsive behavior verified",
+                "Responsive breakpoints defined: xs (<576px), sm (576-768px), md (768-992px), lg (992-1200px), xl (>1200px)",
+                "CSS techniques include media queries and flexible container sizing",
+                "Test case includes resizing window to each breakpoint and verifying layout"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        }
+    ]
+}

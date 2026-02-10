@@ -1,0 +1,290 @@
+# =====================
+# TASKS WITH EXPLICIT TOOL USAGE
+# =====================
+requirement_analysis_task:
+  description: >
+      **TASK: Create detailed requirement document from the input**
+      **PROJECT CONSTRAINTS (MUST APPLY):**
+         1. Single-user application where the user is also the admin
+         2. No scaling requirements - built for exactly one user, no scalability required
+         3. Authentication required but only for single user (basic auth, no distributed auth, token scaling, or recovery management)
+         4. Web-based application only (no mobile app required)
+         5. No audit logging requirements,accessibility requirements,security requirements, no concurrent logins
+         6. No lifecycle management or rate limiting required
+         7. No large infrastructure requirements (simple deployment)
+         8. No geographic distribution or scaling requirements
+         9. No data partitioning, exporting, or importing required
+         10. Non Functional performance criteria is out of scope
+         11. Tech stack: Python and related technologies only 
+            (Flask/Django, SQLite/PostgreSQL, etc.)
+
+      **STEP1:**
+         Analyze the {user_requirements} and {tech_stack} provided through the lens of the above constraints. 
+         Filter out any requirements that violate these constraints.
+      **STEP2:**
+         Think about how to structure the requirement document in markdown format for a single-user, web-only Python application.
+      **STEP3:**
+         Generate the requirement document in markdown format that includes:
+         - Application Overview (emphasizing single admin user)
+         - Functional Requirements (for single user workflows only)
+         - Technical Requirements (Python web stack only, no scaling/distribution)
+         - User Stories (single admin user perspective only)
+         - Exclusions Section (explicitly list what's NOT required: mobile, scaling, audit logging, etc.)
+      **CRITICAL INSTRUCTIONS:**
+         - All requirements must be scoped for single admin user
+         - Exclude any mobile app requirements
+         - Exclude any scaling, distribution, or geographic requirements
+         - Exclude audit logging requirements
+         - Exclude lifecycle management and rate limiting
+         - Focus only on web-based interface
+         - Design for simple Python web application architecture
+         - Authentication should be simple (single user, basic session/cookie based)
+
+  expected_output: >
+    Only the generted requirement document is expected in the output in markdown format.
+    No ```markdown or any kind of text is expected in the output.
+  agent: requirement_analyst
+
+backlog_creation_task:
+  description: >
+      **TASK: Create Backlog from Requirements**
+      **PROJECT CONSTRAINTS (MUST APPLY TO ALL STORIES):**
+         1. Single-user application where the user is also the admin
+         2. No scaling requirements - built for exactly one user, no scalability required
+         3. Authentication required but only for single user (basic auth, no distributed auth, token scaling, or recovery management)
+         4. Web-based application only (no mobile app required)
+         5. No audit logging requirements,accessibility requirements,security requirements, no concurrent logins
+         6. No lifecycle management or rate limiting required
+         7. No large infrastructure requirements (simple deployment)
+         8. No geographic distribution or scaling requirements
+         9. No data partitioning, exporting, or importing required
+         10. Non Functional performance criteria is out of scope
+         11. Tech stack: Python and related technologies only 
+            (Flask/Django, SQLite/PostgreSQL, etc.)
+
+      **STEP 1: Create Backlog:**
+         Using the requirement document {requirement_doc} from context, create structured backlog with:
+         - User stories with title, description, acceptance criteria
+         - Story points (Fibonacci: 1,2,3,5,8,13)
+         - Priority: High/Medium/Low
+
+      **FILTERING INSTRUCTIONS:**
+         1. Filter out any requirements that mention: mobile, scaling, audit logging, rate limiting, lifecycle management, 
+            distributed systems, data partitioning/exporting/importing, or geographic distribution.
+         2. All stories must be written from single admin user perspective.
+         3. Authentication stories should be simple (single user login/logout, basic session management).
+         4. Technical implementation stories must use Python web stack only.
+         5. No infrastructure scaling or performance optimization stories.
+
+      **CRITICAL CHECKS:**
+         - Verify no mobile app stories are included
+         - Verify no scaling or distribution requirements
+         - Verify no audit logging stories
+         - All stories should be implementable within Python web stack for single user
+         - Authentication stories should be minimal (single user only)
+
+  expected_output: |
+    Only The backlog content is expected in the output in JSON string format.
+    No ```json or any kind of text is expected in the output.
+  agent: backlog_creator_agent
+
+
+whole_backlog_review_task:
+   description: > 
+      **ENTIRE PRODUCT BACKLOG REVIEW TASK**
+      **INSTRUCTIONS:**
+         Conduct a comprehensive review of the entire product backlog, including all epics and their child stories.
+         Analyze the complete backlog structure and all items within it.
+
+      **PRODUCT BACKLOG TO REVIEW:**
+         {current_backlog} from the context (must contain all epics with IDs, names, descriptions, and all child stories)
+
+      project id is {project_id} and backlog_id is {backlog_id}
+
+      **PROJECT CONSTRAINTS (MUST APPLY TO ALL STORIES):**
+         1. Single-user application where the user is also the admin
+         2. No scaling requirements - built for exactly one user, no scalability required
+         3. Authentication required but only for single user (basic auth, no distributed auth, token scaling, or recovery management)
+         4. Web-based application only (no mobile app required)
+         5. No audit logging requirements,accessibility requirements,security requirements, no concurrent logins
+         6. No lifecycle management or rate limiting required
+         7. No large infrastructure requirements (simple deployment)
+         8. No geographic distribution or scaling requirements
+         9. No data partitioning, exporting, or importing required
+         10. Non Functional performance criteria is out of scope
+         11. Tech stack: Python and related technologies only 
+            (Flask/Django, SQLite/PostgreSQL, etc.)
+
+
+
+      **PRIMARY REVIEW OBJECTIVES FOR ENTIRE BACKLOG BASED on PROJECT CONSTRAINTS ABOVE:**
+      1. **BACKLOG STRUCTURE ASSESSMENT:**
+         - Evaluate overall backlog organization and epic categorization
+         - Identify missing epics that should exist based on backlog scope
+         - Check for duplicate or overlapping epics/stories
+         - Assess prioritization consistency across the backlog
+
+      2. **REQUIREMENT COMPLETENESS ACROSS EPICS:**
+         - Identify functional gaps across the entire product scope
+         - Verify user stories collectively cover all required user journeys
+         - Check for missing cross-epic integration requirements
+         - Identify edge cases and error scenarios not covered
+
+      3. **STORY SIZE CONSISTENCY:**
+         - Flag any stories exceeding 13 story points across all epics
+         - Identify inconsistent story point estimation patterns
+         - Ensure story breakdown consistency across different epics
+         - Verify that all stories are independently implementable and testable
+
+      4. **IMPLEMENTATION CONSISTENCY:**
+         - Review acceptance criteria for consistency across stories
+         - Identify ambiguous requirements needing clarification
+         - Ensure technical constraints are consistently documented
+         - Check for terminology consistency across the backlog
+
+      **REVIEW FOCUS AREAS (Select based on backlog domain):**
+      Choose focus areas relevant to the product's technology stack and domain:
+
+      A. **OVERALL PRODUCT CONSISTENCY:**
+         - Product vision alignment across all epics
+         - User journey continuity across different epics
+         - Design system consistency requirements
+         - Cross-epic technical debt identification
+
+      B. **BACKEND ARCHITECTURE CONSISTENCY:**
+         - API design consistency across services
+         - Data model relationships across domains
+         - Service boundary consistency
+         - Error handling patterns
+
+      C. **FRONTEND ARCHITECTURE CONSISTENCY:**
+         - Component design consistency
+         - State management patterns
+         - UI/UX consistency across features
+         - User interaction patterns
+
+      **CRITICAL EXCLUSIONS:**
+      DO NOT review or comment on:
+         - Items not present in the provided backlog
+         - Business strategy or product-market fit
+         - Team velocity or capacity planning
+         - Resource allocation or team structure
+
+      **STORY ID CONSISTENCY CHECK:**
+         1. Verify all epics have unique IDs
+         2. Verify all stories have unique IDs within their epics
+         3. Check for consistent ID naming conventions
+         4. Identify any ID conflicts or duplicates
+
+      **FEEDBACK CHARACTERISTICS:**
+         - Actionable and specific to individual stories or epics
+         - Identifies cross-epic issues and inconsistencies
+         - Provides concrete examples of issues
+         - Includes specific backlog items for reference
+
+      **OUTPUT REQUIREMENTS:**
+         - Structured JSON object only
+         - No explanatory text or markdown formatting
+         - Directly usable for backlog refinement
+
+      **CRITICAL INSTRUCTION:**
+         If the provided product backlog is incomplete or missing epics/stories, output an error message in the JSON format.
+
+   expected_output: >
+      A valid backlog_review JSON object.
+      No text like "```json" or any other kind of text is expected in the output. 
+      **** STRICTLY AVOID **** 
+      - Thought processes or explanations outside JSON
+      - Generic feedback not tied to specific stories
+      - Comments on excluded areas (security, accessibility, etc.)
+      - Duplicate story IDs within the epic
+   agent: backlog_review_agent
+
+
+whole_backlog_update_task:
+   description: > 
+      **ENTIRE PRODUCT BACKLOG UPDATE TASK**
+      **PROJECT CONSTRAINTS (MUST APPLY TO ALL STORIES):**
+         1. Single-user application where the user is also the admin
+         2. No scaling requirements - built for exactly one user, no scalability required
+         3. Authentication required but only for single user (basic auth, no distributed auth, token scaling, or recovery management)
+         4. Web-based application only (no mobile app required)
+         5. No audit logging requirements,accessibility requirements,security requirements, no concurrent logins
+         6. No lifecycle management or rate limiting required
+         7. No large infrastructure requirements (simple deployment)
+         8. No geographic distribution or scaling requirements
+         9. No data partitioning, exporting, or importing required
+         10. Non Functional performance criteria is out of scope
+         11. Tech stack: Python and related technologies only 
+            (Flask/Django, SQLite/PostgreSQL, etc.)
+
+      **CRITICAL INSTRUCTIONS:**
+         1. COMPREHENSIVE BACKLOG UPDATE - Process feedback for the entire product backlog
+         2. PRESERVE BACKLOG STRUCTURE - Maintain overall backlog organization while addressing issues
+         3. PROCESS ALL REVIEW FEEDBACK - For each feedback item across all epics:
+            a. Determine which epic(s) and story(ies) are affected
+            b. Update epic-level attributes if feedback affects multiple stories   
+            c. Create new epics/stories or modify existing ones   
+            d. Ensure changes maintain backlog coherence
+         4. MAINTAIN CONSISTENCY ACROSS ENTIRE BACKLOG - Ensure terminology, sizing, and structure remain consistent
+         5. DOCUMENT CHANGES SYSTEMATICALLY - Track changes at both epic and backlog levels
+         
+      **REQUIRED INPUTS:**
+         - Current product backlog with all epics and stories {current_backlog}
+         - Comprehensive review feedback for entire backlog {backlog_review}
+
+      **UPDATE PROCESS FOR ENTIRE BACKLOG:**
+         1. BACKLOG ANALYSIS PHASE:   
+            - Review current backlog structure and organization   
+            - Map all epics to product vision and objectives   
+            - Identify structural issues highlighted in feedback   
+            - Assess cross-epic dependencies and relationships
+         2. EPIC-LEVEL ENHANCEMENT PHASE:
+            - Update epic descriptions to reflect refined scope
+            - Adjust epic priorities if feedback indicates misalignment
+            - Create new epics if feedback identifies missing domains   
+            - Merge or split epics based on feedback   
+            - Ensure epic objectives are clear and measurable
+         3. STORY ALIGNMENT PHASE:   
+            - Review all stories for alignment with updated epics   
+            - Update story acceptance criteria based on feedback   
+            - Create new stories to fill identified gaps   
+            - Split or merge stories based on size feedback   
+            - Ensure story sequencing supports product roadmap
+         4. CROSS-EPIC CONSISTENCY PHASE:   
+            - Apply consistent terminology across all epics
+            - Ensure consistent story point estimation
+            - Standardize acceptance criteria format
+            - Align technical constraints and patterns
+            - Verify user journey continuity across epics
+         5. VALIDATION PHASE:
+            - Verify all review feedback is addressed
+            - Ensure backlog structure remains logical
+            - Confirm acceptance criteria are testable
+            - Validate story dependencies are documented
+            - Check for new inconsistencies introduced
+
+      **QUALITY CHECKS:**
+         - All epics align with product vision
+         - All stories have clear acceptance criteria
+         - Story points are consistently estimated
+         - Prioritization reflects product strategy
+         - Dependencies are clearly documented
+         - No duplicate or overlapping functionality
+
+      **CRITICAL:**
+         If product backlog or review feedback is incomplete, request the specific information needed.
+         All updates must maintain the integrity of the product backlog while addressing review feedback systematically."
+
+   expected_output: >
+      A complete, enhanced product backlog with:
+         1. Updated backlog structure and organization
+         2. Enhanced epics with clear objectives
+         3. Updated stories with refined acceptance criteria
+         4. New epics/stories addressing identified gaps
+         5. Consistent terminology and formatting
+         6. Complete documentation of all changes
+         7. All acceptance criteria addressing review feedback
+      Output must be valid JSON only.
+   agent: backlog_update_agent
+

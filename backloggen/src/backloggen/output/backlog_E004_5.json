@@ -1,0 +1,117 @@
+{
+    "epic_id": "E004",
+    "epic_title": "Order Execution & Risk Management",
+    "epic_description": "EPIC UPDATE: 2026-02-06 - Consolidated error documentation to US035 and removed references to US033. EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US010 - Defined mandatory required fields: symbol, quantity, price, and clarified that JSON error response must not contain any extra fields. EPIC UPDATE: 2026-02-06 - Implementation Guidance - US011a - Specified detailed payload schema: { symbol: string, quantity: integer, price: number, order_type: string } and validation rules: symbol must match regex '^[A-Z]{1,5}$', quantity must be positive integer, price must be positive number. EPIC UPDATE: 2026-02-06 - Implementation Guidance - US011b - Documented API endpoint URL: https://kite.tradingapi.com/orders, HTTP method: POST, and handling of rate limit and other error responses with exact JSON format { error: '<code>', message: '<description>' }. EPIC UPDATE: 2026-02-06 - Story Size Optimization - US012 - Consider splitting into US012-01 (Position Size Validation) and US012-02 (Stop-Loss and Exposure Limit Enforcement) to keep each story under 5 points. EPIC UPDATE: 2026-02-06 - Implementation Clarity - US013 - Specified UI component for displaying order status (e.g., <div id='order-status'></div>) and defined exact error message format: { error: '<code>', message: '<description>' } with no additional fields. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.",
+    "user_stories": [
+        {
+            "story_id": "US010",
+            "title": "Validate Order Parameters Before Submission",
+            "story_description": "As admin, I want to validate order fields before sending. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review and enforced exact error JSON format",
+            "acceptance_criteria": [
+                "Submission blocked if required fields missing or invalid",
+                "Errors returned in exact JSON format { error: '<code>', message: '<description>' } with no additional fields",
+                "Mandatory required fields: symbol, quantity, price",
+                "Sample validation error JSON: { error: 'VALIDATION_ERROR', message: 'Missing required field: symbol' }",
+                "Allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR as per US035",
+                "Valid orders proceed to submission"
+            ],
+            "story_points": 3,
+            "priority": "High"
+        },
+        {
+            "story_id": "US011a",
+            "title": "Construct Order Request",
+            "story_description": "ADDED: 2026-02-06 - Broke US011 into smaller stories per review. UPDATED: 2026-02-06 - Split per review to address story_split feedback.",
+            "acceptance_criteria": [
+                "Build order payload with required fields",
+                "Validate payload structure against schema",
+                "If validation fails, errors are returned in exact JSON format { error: '<code>', message: '<description>' } with no additional fields",
+                "Allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR as per US035",
+                "Payload schema: { symbol: string, quantity: integer, price: number, order_type: string }",
+                "Validation rules: symbol must match regex '^[A-Z]{1,5}$', quantity must be positive integer, price must be positive number"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US011b",
+            "title": "Send Order to Kite API and Handle Response",
+            "story_description": "ADDED: 2026-02-06 - Broke US011 into smaller stories per review. UPDATED: 2026-02-06 - Split per review to address story_split feedback.",
+            "acceptance_criteria": [
+                "Send request to Kite API",
+                "If error, return error JSON with allowed codes",
+                "No automatic retries",
+                "API endpoint URL: https://kite.tradingapi.com/orders",
+                "HTTP method: POST",
+                "Error responses must be in exact JSON format { error: '<code>', message: '<description>' }",
+                "Rate limit errors are handled with allowed error codes"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US011c",
+            "title": "Update UI with Order Status",
+            "story_description": "ADDED: 2026-02-06 - Broke US011 into smaller stories per review. UPDATED: 2026-02-06 - Split per review to address story_split feedback.",
+            "acceptance_criteria": [
+                "Display order status in UI",
+                "Show success or error message",
+                "UI component: <div id='order-status'></div>",
+                "Exact error message format: { error: '<code>', message: '<description>' } with no additional fields",
+                "Allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR as per US035",
+                "No automatic retries"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US012",
+            "title": "Configure Position Sizing and Stop-Loss Limits",
+            "story_description": "As admin, I want to set position size, stop-loss, and exposure limits per strategy. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review",
+            "acceptance_criteria": [
+                "User can input numeric limits",
+                "System enforces limits on order generation",
+                "Orders exceeding limits are rejected with message"
+            ],
+            "story_points": 5,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US013",
+            "title": "Monitor Order Execution and Errors",
+            "story_description": "As admin, I want real-time feedback on order submission results. UPDATED: 2026-02-06 - Trimmed acceptance criteria per review. UPDATED: 2026-02-06 - Enforced exact error JSON format and restricted error codes per review.",
+            "acceptance_criteria": [
+                "Order status displayed in UI",
+                "Errors returned in exact JSON format { error: '<code>', message: '<description>' } with no additional fields",
+                "Allowed error codes: VALIDATION_ERROR, AUTH_ERROR, COMPLIANCE_BLOCKED, RATE_LIMIT_EXCEEDED, INTERNAL_ERROR as per US035",
+                "No automatic retries"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US012-01",
+            "title": "Validate Position Size",
+            "story_description": "As admin, I want to validate position size input.",
+            "acceptance_criteria": [
+                "User can input numeric position size",
+                "System validates that position size is within allowed range",
+                "If invalid, error returned in exact JSON format { error: '<code>', message: '<description>' } with no additional fields"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US012-02",
+            "title": "Enforce Stop-Loss and Exposure Limits",
+            "story_description": "As admin, I want to enforce stop-loss and exposure limits per strategy.",
+            "acceptance_criteria": [
+                "System enforces stop-loss and exposure limits",
+                "Orders exceeding limits are rejected with message",
+                "Limits are configurable per strategy"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        }
+    ]
+}

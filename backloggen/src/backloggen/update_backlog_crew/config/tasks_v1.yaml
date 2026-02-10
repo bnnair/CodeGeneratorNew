@@ -1,0 +1,216 @@
+# =====================
+# TASKS WITH EXPLICIT TOOL USAGE
+# =====================
+requirement_analysis_task:
+  description: >
+    **TASK: Create detailed requirement document from the input**
+    **STEP1: 
+       Analyze the {user_requirements} and {tech_stack} provided.
+    
+    **STEP2: 
+      Think about how to structure the requirement document in markdown format.
+      Generate the requirement document in markdown format.
+  expected_output: >
+    Only the generted requirement document is expected in the output in markdown format.
+    No ```markdown or any kind of text is expected in the output.
+  agent: requirement_analyst
+
+backlog_creation_task:
+  description: >
+    **TASK: Create Backlog from Requirements**
+    **STEP 1: Create Backlog:**
+    Using the requirement document {requirement_doc} from context, create structured backlog with:
+    - User stories with title, description, acceptance criteria
+    - Story points (Fibonacci: 1,2,3,5,8,13)
+    - Priority: High/Medium/Low
+    
+    **STEP 2: Output:**
+      The backlog in JSON string format
+      No ```json or any kind of text is expected in the output.
+  expected_output: |
+    Only The backlog content is expected in the output in JSON string format.
+    No ```json or any kind of text is expected in the output.
+  agent: backlog_creator_agent
+
+
+backlog_review_task:
+  description: >
+    **EPIC-SPECIFIC BACKLOG REVIEW TASK**
+    
+    **INSTRUCTIONS:**
+    Conduct a focused requirement and technical review of a SINGLE EPIC from the product backlog.
+    Analyze only the provided epic and its child stories - do not review unrelated backlog items.
+    
+    **EPIC TO REVIEW:**
+    {current_epic} from the context (must contain epic ID, name, description, and all child stories)
+    
+    project id is {project_id} and backlog_id is {backlog_id}
+
+    **PRIMARY REVIEW OBJECTIVES:**
+    1. **REQUIREMENT COMPLETENESS CHECK:**
+       - Identify functional gaps in the epic's scope
+       - Verify user stories cover all required user journeys
+       - Check for missing edge cases and error scenarios
+    
+    2. **STORY SIZE OPTIMIZATION:**
+       - Flag any story exceeding 10 story points
+       - Suggest logical breakdown points for large stories
+       - Ensure each resulting story is independently implementable and testable
+    
+    3. **IMPLEMENTATION CLARITY:**
+       - Review acceptance criteria for specificity and testability
+       - Identify ambiguous requirements needing clarification
+       - Ensure technical constraints and dependencies are documented
+    
+    **REVIEW FOCUS AREAS (Select 3-5 most relevant to this epic's domain):**
+    Choose ONLY areas relevant to this epic's technology stack and domain:
+    
+    A. **FRONTEND-CENTRIC EPICS:**
+       - UI/UX flow completeness
+       - Component reusability and state management
+       - Responsive design requirements
+       - User interaction error handling
+    
+    B. **BACKEND-CENTRIC EPICS:**
+       - API endpoint design and versioning
+       - Data model relationships and validation
+       - Service boundaries and error handling
+       - Background processing requirements
+    
+    C. **FULL-STACK EPICS:**
+       - End-to-end user journey coverage
+       - API-client data synchronization
+       - Loading states and user feedback
+       - Cross-cutting concerns
+    
+    **CRITICAL EXCLUSION:**
+    DO NOT review or comment on:
+    - Accessibility requirements
+    - Security requirements
+    - Infrastructure concerns
+    - Non-functional requirements
+    - Cross-epic dependencies
+    - Items outside this epic's scope
+    
+    **STORY NUMBERING INSTRUCTIONS:**
+    When suggesting new stories or breaking down existing ones:
+    1. Use format: [EPIC_ID]-[SEQUENCE]
+    2. Example: If epic is EPIC-101, new stories would be EPIC-101-01, EPIC-101-02
+    3. Verify no duplicates within the epic
+    4. Maintain original story IDs when not breaking down
+    
+    **FEEDBACK CHARACTERISTICS:**
+    - Actionable and specific (not generic)
+    - Tied to specific existing stories or epic objectives
+    - Includes concrete examples or missing scenarios
+    - Provides clear implementation guidance
+    
+    **OUTPUT REQUIREMENTS:**
+    - Structured JSON object only
+    - No explanatory text or markdown formatting
+    - Directly usable for backlog refinement
+    
+    **EXPECTED FEEDBACK CATEGORIES:**
+    1. Missing requirements needing new stories
+    2. Overly large stories needing breakdown
+    3. Unclear acceptance criteria needing refinement
+    4. Technical implementation gaps
+    5. User experience flow issues
+    
+    ***CRITICAL INSTRUCTION***
+    If the provided epic is incomplete or missing child stories, output an error message in the JSON format.
+    
+  expected_output: >
+    A valid backlog_review JSON object with backend-specific feedback.
+    No text like "```json" or any other kind of text is expected in the output. 
+    **** STRICTLY AVOID **** 
+    - Thought processes or explanations outside JSON
+    - Generic feedback not tied to specific stories
+    - Comments on excluded areas (security, accessibility, etc.)
+    - Duplicate story IDs within the epic
+  agent: backlog_review_agent
+
+
+backlog_update_task:
+  description: >
+    **EPIC UPDATE TASK**
+    
+    **CRITICAL INSTRUCTIONS:**
+    1. TARGETED EPIC UPDATE - Focus specifically on the epic mentioned in the review feedback.
+    2. PRESERVE EPIC CORE STRUCTURE - Maintain the epic's foundational structure, relationships, and existing stories.
+    3. PROCESS EPIC-SPECIFIC REVIEW FEEDBACK - For each review item related to the epic:
+       a. Analyze how it impacts epic-level attributes (scope, objectives, outcomes, metrics)
+       b. Update epic description, success criteria, and business value if required
+       c. Create new child stories or modify existing ones to address the feedback
+    4. MAINTAIN CONSISTENCY ACROSS STORIES - Ensure all child stories align with updated epic objectives
+    5. DOCUMENT EPIC EVOLUTION - Track changes at epic level with clear versioning
+    
+    **REQUIRED INPUTS:**
+    - Current epic details including all child stories {current_epic}
+    - Epic-specific review feedback {backlog_review}
+    
+    **UPDATE PROCESS:**
+    1. EPIC ANALYSIS PHASE:
+       - Review current epic description, objectives, success criteria
+       - Map all existing child stories to epic objectives
+       - Identify gaps or misalignments based on review feedback
+    
+    2. EPIC ENHANCEMENT PHASE:
+       - Update epic description to reflect refined scope
+       - Adjust success criteria and business metrics if needed
+       - Modify epic objectives to address review feedback
+       - Add/update epic-level constraints or dependencies
+    
+    3. STORY ALIGNMENT PHASE:
+       - Review all existing child stories for alignment
+       - Update story acceptance criteria to support new epic objectives
+       - Create new stories to fill identified gaps
+       - Ensure story sequencing supports revised epic outcomes
+    
+    4. VALIDATION PHASE:
+       - Verify all review feedback is addressed
+       - Ensure epic-story hierarchy remains logical
+       - Confirm acceptance criteria are testable and measurable
+    
+    **DOCUMENTATION STANDARDS:**
+    Epic Description Updates:
+    - "EPIC UPDATE: [YYYY-MM-DD] - [Specific review category addressed]"
+    - "SCOPE REFINEMENT: [Reason for change]"
+    - "OBJECTIVES ENHANCED: [How objectives were updated]"
+    
+    Story Creation/Updates:
+    - "ADDED: [YYYY-MM-DD] - Supports epic objective [X] addressing [review feedback]"
+    - "UPDATED: [YYYY-MM-DD] - Aligned with refined epic scope for [specific area]"
+    
+    **QUALITY CHECKS:**
+    - All epic objectives have supporting stories
+    - Success criteria are measurable and testable
+    - Business value is clearly articulated
+    - Dependencies and constraints are documented
+    - Timeline implications are considered
+    
+    **EXPECTED OUTPUT:**
+    A complete, enhanced epic with:
+    1. Updated epic description, objectives, and success criteria
+    2. All original child stories preserved and enhanced
+    3. New stories added to address review feedback
+    4. Clear alignment between epic objectives and story acceptance criteria
+    5. Full documentation of changes at both epic and story levels
+    
+    *****IMPORTANT*****
+    If epic details or review feedback is missing, request the specific information needed.
+    
+    **** STRICTLY AVOID ****
+    Thought processes, explanations, or non-JSON output.
+    
+  expected_output: >
+    A complete JSON object of the enhanced epic containing:
+    1. Epic ID and name
+    2. Updated epic description with change documentation
+    3. Revised objectives and success criteria
+    4. Original stories with updates documented
+    5. New stories with clear epic alignment
+    6. All acceptance criteria addressing review feedback
+    
+    Output must be valid JSON only.
+  agent: backlog_update_agent

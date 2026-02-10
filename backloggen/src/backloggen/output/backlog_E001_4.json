@@ -1,0 +1,117 @@
+{
+    "epic_id": "E001",
+    "epic_title": "Authentication & Session Management",
+    "epic_description": "EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - Added details about encryption algorithm (AES-256) and key management for storing Zerodha API credentials, and clarified credential usage flow. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - Added acceptance criteria for handling failed login attempts and session timeout behavior. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - Specified session storage using Flask-Session with Redis and cookie name 'sessionid'. EPIC UPDATE: 2026-02-06 - Story Breakdown Opportunity - Split US001 into US001-01 (Encryption) and US001-02 (Retrieval) to keep each story under 5 points. EPIC UPDATE: 2026-02-06 - User Journey Completeness - Added story for admin password reset functionality. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements. EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US001-01 - Specified secure configuration file path '/etc/app/secrets/api_key.conf' with INI format and added key rotation procedure every 90 days. EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US001-01 - Documented file permission settings (chmod 600) and ownership (owner: appuser) for '/etc/app/secrets/api_key.conf', and specified details of the key rotation procedure. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US002 - Added lockout after 5 failed login attempts for 15 minutes and clarified session renewal on user activity and lockout behavior after subsequent attempts. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US003 - Documented Redis connection as host='redis', port=6379, database=0; added fallback to in-memory session if Redis unavailable; documented error handling for Redis connection failures and fallback session store implementation details. EPIC UPDATE: 2026-02-06 - Story Breakdown Opportunity - US004 - Split into US004-01 (Generate Reset Token) and US004-02 (Apply New Password). EPIC UPDATE: 2026-02-06 - Story Breakdown Opportunity - US004-02 - Added explicit password complexity rules (minimum 8 characters, mix of upper/lower/digits/symbols) and validation steps before storing the new password. EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US001-01 - Specified INI file structure: section [api_key] with key 'zerodha_api_key', and requirement that key name remains unchanged during rotation. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US002 - Defined 'user activity' as any HTTP request for session renewal and clarified that failed attempt counter resets only after a successful authentication, not after any request. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US003 - Documented serialization format of in-memory session store as JSON and noted that it does not persist across process restarts, with note about session data loss in fallback mode. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US004-02 - Defined allowed special characters (!@#$%^&*()_+) and prohibited reuse of any of the last five passwords when setting a new password. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements.",
+    "user_stories": [
+        {
+            "story_id": "US001-01",
+            "title": "Encrypt Zerodha API Credentials",
+            "story_description": "As admin, I want to store Zerodha API credentials securely. UPDATED: 2026-02-06 - Initial implementation for secure storage.",
+            "acceptance_criteria": [
+                "Credentials are encrypted in local storage",
+                "Encryption uses AES-256 algorithm",
+                "Encryption key is stored in a secure configuration file",
+                "Retrieved credentials can be used for API calls",
+                "No plaintext credentials are exposed",
+                "Secure configuration file is located at /etc/app/secrets/api_key.conf and uses INI format",
+                "Encryption key is rotated every 90 days",
+                "Key rotation procedure ensures new key is generated and stored securely",
+                "File permission settings (chmod 600) and ownership (owner: appuser) for /etc/app/secrets/api_key.conf",
+                "Configuration file uses INI format with section [api_key] and key 'zerodha_api_key'; key name remains unchanged during rotation"
+            ],
+            "story_points": 3,
+            "priority": "High"
+        },
+        {
+            "story_id": "US001-02",
+            "title": "Retrieve Stored Credentials for API Calls",
+            "story_description": "As admin, I want to retrieve stored Zerodha API credentials for use in API calls.",
+            "acceptance_criteria": [
+                "Retrieved credentials can be used for API calls",
+                "No plaintext credentials are exposed",
+                "Credential retrieval follows defined usage flow"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US002",
+            "title": "Login and Logout",
+            "story_description": "As admin, I want to log in and out of the application using session cookies. UPDATED: 2026-02-06 - Added session management details.",
+            "acceptance_criteria": [
+                "Successful login redirects to protected area",
+                "Logout clears session cookie",
+                "Unauthenticated access blocks protected routes",
+                "Invalid credentials result in error message after maximum attempts",
+                "Session expires after 30 minutes of inactivity",
+                "Expired session requires re-login",
+                "Account locked after 5 failed login attempts for 15 minutes",
+                "Session can be renewed by user activity within lockout period",
+                "After lockout, subsequent failed attempts reset the attempt counter",
+                "User activity for session renewal is defined as any HTTP request from the admin",
+                "Failed attempt counter resets only after a successful authentication, not after any request"
+            ],
+            "story_points": 2,
+            "priority": "High"
+        },
+        {
+            "story_id": "US003",
+            "title": "Session Persistence",
+            "story_description": "As admin, I want the application to maintain my session across page reloads. UPDATED: 2026-02-06 - Added persistence details.",
+            "acceptance_criteria": [
+                "Session cookie persists until explicit logout or browser close",
+                "Protected routes inaccessible when session expires",
+                "Uses Flask-Session with Redis backend for storage",
+                "Session cookie name is 'sessionid'",
+                "Redis connection configured with host='redis', port=6379, database=0",
+                "If Redis unavailable, fallback to server-side in-memory session storage",
+                "Error handling for Redis connection failures: retry up to 3 times with exponential backoff; if still fails, switch to in-memory store",
+                "Fallback session store implementation uses an in-memory dictionary that persists for the process lifetime",
+                "In-memory session store uses JSON-serialized dictionary and does not persist across process restarts; session data may be lost if fallback is used"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US004",
+            "title": "Admin Password Reset",
+            "story_description": "As admin, I want to reset my password to rotate credentials.",
+            "acceptance_criteria": [
+                "Password reset can be initiated from settings page",
+                "System generates secure reset token",
+                "User can set a new password",
+                "New password is stored using encryption process",
+                "Reset token expires after 15 minutes"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US004-01",
+            "title": "Generate Password Reset Token",
+            "story_description": "As admin, I want to generate a secure reset token for password reset.",
+            "acceptance_criteria": [
+                "System generates a secure reset token",
+                "Token is sent to admin via settings page",
+                "Token expires after 15 minutes"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        },
+        {
+            "story_id": "US004-02",
+            "title": "Apply New Password",
+            "story_description": "As admin, I want to set a new password using the reset token.",
+            "acceptance_criteria": [
+                "Admin enters new password after clicking reset link",
+                "New password is validated for complexity (minimum 8 characters, includes uppercase, lowercase, digit, special character)",
+                "New password is stored using encryption process",
+                "Reset token is invalidated after use",
+                "Password must be at least 8 characters and include at least one uppercase letter, one lowercase letter, one digit, and one special character from the set !@#$%^&*()_+.",
+                "New password must not reuse any of the last five passwords"
+            ],
+            "story_points": 3,
+            "priority": "Medium"
+        }
+    ]
+}

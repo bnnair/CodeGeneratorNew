@@ -1,0 +1,25 @@
+[project]
+name = "backloggen"
+version = "0.1.0"
+description = "Backlog Generator Project"
+authors = [{ name = "User", email = "user@example.com" }]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "crewai[tools]>=0.80.0",
+    "python-dotenv",
+]
+
+[project.scripts]
+run_crew = "backloggen.main:run"
+train_crew = "backloggen.main:train"
+replay_crew = "backloggen.main:replay"
+test_crew = "backloggen.main:test"
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

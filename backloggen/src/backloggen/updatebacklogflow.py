@@ -1,0 +1,267 @@
+
+from crewai.flow.flow import Flow, start, listen, router
+import os
+
+from crewai import Crew
+
+from typing import Dict
+import re
+from backloggen.utils.clean_json import progressive_json_repair, extract_json_safely
+from itertools import batched
+import json
+from backloggen.models.userstories import ProductBacklog, BacklogFlowState, BacklogReview, Epics
+from backloggen.update_backlog_crew.update_crew import UpdateBacklogCrew
+from backloggen.utils.logger import get_logger
+from backloggen.tools.data_services_tool import (
+    SaveReviewFeedbackTool, 
+    UpdateBacklogTool,
+    GetLatestBacklogIdTool,
+    GetBacklogTool,
+    GetBacklogIdTool
+)
+from time import sleep
+
+logger = get_logger(__name__)   
+
+
+class UpdateBacklogFlow(Flow[BacklogFlowState]):
+    """Main flow for iterative backlog generation and review"""
+    
+    def __init__(self, max_iterations: int = 5):
+        super().__init__()
+        self.state.iteration = 1
+        self.state.epic_count = 0
+        self.state.max_iterations = max_iterations
+        logger.info("inside init of Update Backlog Flow")
+        # Convert state to dictionary for crew inputs
+
+    @start()
+    def initialize_flow(self):
+        """Initialize the flow with project details"""
+        try:
+
+            logger.info("Initializing update Product Backlog Flow")
+            logger.info(f"Max iterations: {self.state.max_iterations}")
+    
+            self.crew_instance = UpdateBacklogCrew()
+            # Store agents and tasks as instance variables, NOT in state (to avoid serialization issues)
+            self.agents = [
+                        self.crew_instance.backlog_review_agent(),
+                        self.crew_instance.backlog_update_agent()]
+            self.tasks = [
+                        self.crew_instance.backlog_review_task(),
+                        self.crew_instance.backlog_update_task()] 
+
+        except Exception as e:
+            logger.error(f"Failed to initialize flow: {str(e)}", exc_info=True)
+            return "handling_errors"
+
+        return "Initialization_complete"
+
+    @listen("initialize_flow")
+    def get_backlog(self):
+        """Get backlog"""
+        logger.info("Getting backlog")
+        try:
+            if self.state.backlog_id:
+                logger.info(f"Using passed backlog_id: {self.state.backlog_id}")
+            else:
+                logger.info("backlog_id not in state, fetching latest from DB")
+                response = GetLatestBacklogIdTool().run()
+                # logger.info(f"response of GetLatestBacklogIdTool: {response}")
+                self.state.backlog_id = response["backlog_id"] 
+                self.state.project_id = response["project_id"]
+
+            backlog_resp = GetBacklogTool().run(self.state.backlog_id)
+            # logger.info(f"response of GetBacklogTool: {backlog_resp}")
+            if backlog_resp["backlog"]:
+                backlog_content = backlog_resp["backlog"]
+                # logger.info(f"Backlog content=======================: {backlog_content}")
+                # logger.info(f"Raw backlog content type: {type(backlog_content)}")
+                backlog_dict = progressive_json_repair(backlog_content)
+                # logger.info(f"Backlog content after cleaning=======================: {backlog_json}")
+                    
+                self.state.current_backlog = ProductBacklog(**backlog_dict)
+                self.state.epicsList = self.state.current_backlog.epics
+            else:
+                raise Exception("Backlog not found")
+
+            logger.info(f"Backlog: {self.state.current_backlog.model_dump_json(indent=4)}")
+            return "backlog_retrieved"
+
+        except Exception as e:
+            logger.error(f"Failed to get backlog: {str(e)}", exc_info=True)
+            return "handling_errors"
+
+
+    @listen("get_backlog")
+    def process_epic_batch(self):
+        """Process single epic"""
+        logger.info("Processing single epic")
+        try:
+            epic_list = self.state.epicsList
+            epic_length = len(epic_list)
+            logger.info(f"Number of epics: {epic_length}")
+            logger.info(f"Epic count: {self.state.epic_count}")
+            self.state.current_epic = epic_list[self.state.epic_count]
+
+            return "generate_review_for_epic"
+
+        except Exception as e:
+            logger.error(f"Failed to process single epic: {str(e)}", exc_info=True)
+            return "handling_errors"
+            
+
+    @listen("process_epic_batch")
+    def generate_backlog_review(self):
+        """Generate backlog review"""
+        logger.info("Generating backlog review")
+        try:
+            sleep(5)
+            agent = self.agents[0]
+            task = self.tasks[0]
+
+            # logger.info(f"Backlog: {self.state.current_backlog}")
+
+            crew = Crew(agents=[agent], tasks=[task], process="sequential", verbose=True)
+            result = crew.kickoff(inputs=self.state.model_dump())
+            logger.info(f"review result generated by crew")
+            # Access token usage metrics
+            usage = result.token_usage
+            logger.info(f"usage in backlog review ------------------: {usage}")
+
+            logger.info(f"Backlog review generated: {result.raw}")
+            json_str2, parsed2 = extract_json_safely(result.raw)
+
+            cleaned_dict = progressive_json_repair(json_str2)
+            # cleaned_dict = json.loads(cleaned_output)
+            # logger.info(f"Backlog review generated (cleaned): {cleaned_dict}")
+            self.state.backlog_review = BacklogReview(**cleaned_dict)
+
+            # Convert backlog review to JSON string for database storage
+            if isinstance(self.state.backlog_review, BacklogReview):
+                backlog_review_json = self.state.backlog_review.model_dump_json(indent=4)
+                logger.info(f"Backlog review parsed if instance: {backlog_review_json}")
+            else:
+                backlog_review_json = str(self.state.backlog_review) 
+                logger.info(f"Backlog review parsed else if instance: {backlog_review_json}")
+
+            logger.info(f"saving backlog review")
+            tool_result = SaveReviewFeedbackTool().run(
+                self.state.project_id, 
+                self.state.backlog_id, 
+                self.state.iteration,
+                self.state.current_epic.epic_id,
+                self.state.current_epic.model_dump_json(indent=4),
+                backlog_review_json,
+                None
+            )
+            logger.info(f"Backlog review saved: {tool_result}")
+
+            review_list = self.state.backlog_review.reviewList
+            logger.info(f"Backlog review list: {review_list}")
+            logger.info(f"Backlog review list length: {len(review_list)}")
+            # logger.info(f"Backlog review list first element: {review_list[0]}")
+
+
+        except Exception as e:
+            logger.error(f"Failed to generate backlog review: {str(e)}")
+            return "finalize_flow"
+
+        return "backlog_review_completed"
+
+
+    @listen("generate_backlog_review")
+    def update_backlog_epic(self)-> router:
+        """Update backlog epic"""
+        logger.info("Updating backlog epic---------------------------------------------------------------")
+        try:
+
+            agent = self.agents[1]
+            task = self.tasks[1]
+
+            # sleep(5)
+            crew = Crew(agents=[agent], tasks=[task], process="sequential", verbose=True)
+            result = crew.kickoff(inputs=self.state.model_dump())
+
+            logger.info(f"Backlog Epic update result: {result.raw}")
+            json_str2, parsed2 = extract_json_safely(result.raw)
+            cleaned_dict = progressive_json_repair(json_str2)
+            self.state.current_epic = Epics(**cleaned_dict)
+            ## saving the output backlog for each review
+            with open(os.path.join(os.path.dirname(__file__), "output", 
+                    f"backlog_{self.state.current_epic.epic_id}_{self.state.iteration}.json"), "w") as f:
+                json.dump(cleaned_dict, f, indent=4)
+            logger.info(f"Backlog Epic updated to {'backlog_' + str(self.state.current_epic.epic_id) + '_' + str(self.state.iteration) + '.json'}")
+
+        except json.JSONDecodeError as e:
+            logger.error(f"Failed to parse backlog JSON: {str(e)}")
+            return "Handling_errors"
+        except Exception as e:
+            logger.error(f"Failed to update backlog: {str(e)}")
+            return "Handling_errors"
+        return "backlog_epic_updated"
+
+ 
+    @listen("update_backlog_epic")
+    def merge_epic_backlog(self):
+        logger.info(f"merging the backlog with the updated epic")
+        try:
+            ### merge the epic with the backlog
+            self.state.current_backlog.epics[self.state.epic_count]= self.state.current_epic
+            logger.info(f"""Backlog merged with the updated epic --->
+                {self.state.current_backlog.epics[self.state.epic_count].model_dump_json(indent=4)}""")
+
+            if self.state.iteration >= self.state.max_iterations:
+                # Convert backlog review to JSON string for database storage
+                if isinstance(self.state.current_backlog, ProductBacklog):   
+                    backlog_json = self.state.current_backlog.model_dump_json(indent=4)
+                    logger.info(f"Backlog updated if instance: {backlog_json}")
+                else:
+                    backlog_json = str(self.state.current_backlog) 
+                    logger.info(f"Backlog updated else else if instance: {backlog_json}")        
+
+                ### save the backlog to the database 
+                tool_result = UpdateBacklogTool().run(
+                    self.state.backlog_id,
+                    backlog_json
+                )
+                logger.info(f"Backlog saved: {tool_result}")
+        except Exception as e:
+            logger.error(f"Failed to update backlog: {str(e)}")
+            return "Handling_errors"
+        return "update_backlog_complete"
+
+    @router("merge_epic_backlog")
+    def evaluate_next_step(self, result):
+        """Decide next step"""
+
+        logger.info(f"Deciding next step::: {result}")
+        logger.info(f"Iteration: {self.state.iteration}")
+        logger.info(f"Max iterations: {self.state.max_iterations}")
+        # logger.info(f"type of self.state.epic_count: {type(self.state.epic_count)}")
+        # logger.info(f"Type of length of self.state.epicsList: {type(len(self.state.epicsList))}")
+        if result == "Handling_errors":
+            return "Handling_errors"
+        if int(self.state.iteration) < int(self.state.max_iterations):
+            self.state.iteration += 1
+            return "process_epic_batch"
+        elif int(self.state.epic_count) < int(len(self.state.epicsList))-1: 
+            logger.info(f"self.state.epic_count < len(self.state.epicsList)-1 --> {int(self.state.epic_count) < int(len(self.state.epicsList)-1)}")
+            self.state.epic_count += 1
+            self.state.iteration = 1
+            return "get_backlog"
+        else:
+            return "finalize_flow"
+
+    @listen("finalize_flow")
+    def end_flow(self)-> str:
+        """Finalize flow"""
+        logger.info("Finalizing flow. process completed")
+        return "Flow Completed"
+
+    @listen("Handling_errors")
+    def handle_errors(self)-> None:
+        """Handle errors"""
+        logger.info("Handling errors method entered. Exiting the process")
+        exit(0)

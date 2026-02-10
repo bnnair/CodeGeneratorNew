@@ -1,0 +1,81 @@
+{
+    "epic_id": "E002",
+    "epic_title": "Market Data Integration",
+    "epic_description": "EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US004 - Added explicit reconnection strategy and error handling for WebSocket disconnection. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US005b - Added criteria for handling malformed or incomplete data payloads and backpressure handling. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US005a - Specified placeholder data as static JSON and renderable via Flask template endpoint. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US005c - Defined responsive breakpoints and CSS techniques, and added test case for window resizing. SCOPE REFINEMENT: Enforced single-user context, web-only deployment, Python stack, no scaling or audit requirements. EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US004 - Specified exponential backoff parameters (base delay 1s, max delay 30s) and that error message must be user-friendly and include connection status and retry suggestion. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US005b - Defined malformed payload as missing required fields 'price' or 'timestamp' or containing non-numeric price, and incomplete payload as JSON with fewer than 2 fields or truncated; described backpressure mechanism as token bucket limiting to 1 update per second. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US005a - Specified Flask route '/chart' and template 'chart.html', and clarified that static JSON placeholder is passed to template context as variable 'placeholder_data'. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Full-Stack - US005c - Provided example CSS media query snippets for breakpoints and described test steps: resize window to each breakpoint and verify layout. EPIC UPDATE: 2026-02-06 - Acceptance Criteria Clarity - US004 - Specified exact format of user-friendly error message: 'WebSocket connection failed. Retry? [Retry]' and defined retry policy: up to 3 attempts with exponential backoff. EPIC UPDATE: 2026-02-06 - Missing Edge Cases - US005b - Defined queue size as 10 pending updates and specified that dropped updates are logged with timestamp and payload hash. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Backend - US005a - Clarified template file location as 'templates/chart.html' relative to project root and specify method of passing 'placeholder_data' to the template context. EPIC UPDATE: 2026-02-06 - Implementation Guidance - Full-Stack - US005c - Specified CSS file location as 'static/css/chart_responsive.css' and linked via <link rel='stylesheet' href='/static/css/chart_responsive.css'> in the HTML template.",
+    "user_stories": [
+        {
+            "story_id": "US004",
+            "title": "Subscribe to WebSocket Market Data",
+            "story_description": "As admin, I want the system to subscribe to Zerodha WebSocket streams for stocks, indices, and derivatives. UPDATED: 2026-02-06 - Added WebSocket details.",
+            "acceptance_criteria": [
+                "WebSocket connection established",
+                "Receives live updates for subscribed instruments",
+                "Handles disconnection gracefully",
+                "Implements reconnection strategy with exponential backoff up to 5 attempts",
+                "Handles error when connection fails to establish, with clear error message",
+                "Exponential backoff uses base delay of 1 second and maximum delay of 30 seconds",
+                "Error message is considered clear if it includes connection status and suggests retry",
+                "Exact format of user-friendly error message: 'WebSocket connection failed. Retry? [Retry]' and retry policy: up to 3 attempts with exponential backoff"
+            ],
+            "story_points": 5,
+            "priority": "High"
+        },
+        {
+            "story_id": "US005a",
+            "title": "Implement Chart Component",
+            "story_description": "As admin, I want live data to be visualized using Chart.js/D3.js. UPDATED: 2026-02-06 - Added charting details. UPDATED: 2026-02-06 - Split per review",
+            "acceptance_criteria": [
+                "Implement chart component using Chart.js/D3.js",
+                "Display placeholder data",
+                "Component can be rendered on page",
+                "Placeholder data must be a static JSON object",
+                "Component must be renderable via a Flask template endpoint",
+                "Flask route is '/chart' serving template 'chart.html'",
+                "Static JSON placeholder is passed to template context as variable 'placeholder_data'",
+                "Template renders the chart component using the passed data",
+                "Template file location is 'templates/chart.html' relative to project root",
+                "Static JSON placeholder is passed to template context as variable 'placeholder_data'"
+            ],
+            "story_points": 3,
+            "priority": "High"
+        },
+        {
+            "story_id": "US005b",
+            "title": "Integrate WebSocket Data into Chart",
+            "story_description": "As admin, I want live data to be visualized using Chart.js/D3.js. UPDATED: 2026-02-06 - Added charting details. UPDATED: 2026-02-06 - Split per review",
+            "acceptance_criteria": [
+                "Receive live market data from WebSocket subscription",
+                "Pass data to chart component",
+                "Update chart in real-time",
+                "Handle malformed or incomplete data payloads gracefully",
+                "Apply backpressure to prevent chart updates when data rate exceeds rendering capacity",
+                "Malformed payload is defined as JSON missing required fields 'price' or 'timestamp' or containing non-numeric price",
+                "Incomplete payload is defined as JSON with fewer than 2 fields or truncated",
+                "Backpressure mechanism uses token bucket to limit updates to max 1 per second",
+                "If data rate exceeds rendering capacity, updates are queued and processed at sustainable rate",
+                "Queue size is 10 pending updates",
+                "Dropped updates are logged with timestamp and payload hash"
+            ],
+            "story_points": 3,
+            "priority": "High"
+        },
+        {
+            "story_id": "US005c",
+            "title": "Implement Responsive Layout for Charts",
+            "story_description": "As admin, I want live data to be visualized using Chart.js/D3.js. UPDATED: 2026-02-06 - Added charting details. UPDATED: 2026-02-06 - Split per review",
+            "acceptance_criteria": [
+                "Chart component adapts to window size",
+                "Maintains readability on different devices",
+                "Responsive behavior verified",
+                "Responsive breakpoints defined: xs (<576px), sm (576-768px), md (768-992px), lg (992-1200px), xl (>1200px)",
+                "CSS techniques include media queries and flexible container sizing",
+                "Test case includes resizing window to each breakpoint and verifying layout",
+                "Example CSS media queries: @media (max-width: 575px) { .chart { font-size: 0.8rem; } } @media (min-width: 576px) and (max-width: 767px) { .chart { font-size: 0.9rem; } } @media (min-width: 768px) and (max-width: 991px) { .chart { font-size: 1rem; } } @media (min-width: 992px) and (max-width: 1199px) { .chart { font-size: 1.1rem; } } @media (min-width: 1200px) { .chart { font-size: 1.2rem; } }",
+                "CSS file location is 'static/css/chart_responsive.css' and linked via <link rel='stylesheet' href='/static/css/chart_responsive.css'> in the HTML template",
+                "Test steps: resize window to each defined breakpoint and verify that chart resizes and remains readable"
+            ],
+            "story_points": 2,
+            "priority": "Medium"
+        }
+    ]
+}
